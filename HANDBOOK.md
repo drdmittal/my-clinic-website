@@ -150,3 +150,8 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 
 - **Stronger options (not done yet):** Cloudflare Pages with Cloudflare Access (free email one-time-PIN gate in front of the folder), or a Google Drive / Google Form file shared only with patients. Both give real access control, which GitHub Pages cannot.
 - **Old public copy:** the form was publicly visible for a short time on 28 Oct 2026. It is removed from the site, but the repo history still holds it. It is a blank form with no patient data, so no action is needed.
+
+### 13 Dec 2026 (evening): diet guide 2–18 years split
+- 2–18 tab now has 4 step buttons (YSTEPS a2, a6, a10, a13; st.ystep). Stage content lives in YS, YRULE, YPICKY, YREC (extra recipes 9 soya-paneer bhurji, 10 home protein shake), inserted before "/* ---------- state */" in both EN and HI pages.
+- 2–5: breastfeeding may continue; if breastfed, no outside milk as a drink; otherwise ~400 ml dairy. 13–18: protein powder and gym, dieting and body image, energy drinks, exams, anaemia. Iron tablets only "as advised by your doctor".
+- Picky-eating meals now 15–20 min and 8–15 tries (1–2 and 2–18). New images: y10-after-school-snack, y13-protein-foods, y13-family-dinner. noscript regenerated for 1–2 and all four 2–18 stages.
