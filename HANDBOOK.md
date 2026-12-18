@@ -161,3 +161,8 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 - By Dr. Mittal's choice no condition names (autism, ADHD, dyslexia, M-CHAT) appear anywhere parents can see, including links (?check=talk|attention|learn). Questions are our own wording; M-CHAT-R, Vanderbilt and SDQ are copyrighted and must not be put online without a licence.
 - Results are green or orange only. "talk" patterns: speech / both / social / watch / soon (lost skills or hearing doubt). Summary shows Understanding, Speaking and Connecting counts for the doctor.
 - Linked from parent-tools/index.html and sitemap.xml.
+
+### 18 Dec 2026: constipation article replaces the constipation guide
+- New article `constipation-in-children.html` (RSV design, English/Hindi): what is normal, hard-first-then-soft stool is still constipation, causes, holding cycle, 4-part treatment plan (no drug names or doses), toilet routine, foods, what not to do, myths, FAQ, food guide by numbers (fibre = age + 5 to age + 10 g, fibre table, example day, water and milk by age). Red "see a doctor urgently" box is at the END, inside "When to meet the doctor" (doctor's choice: parents stop reading if it is at the top).
+- `parent-tools/constipation-guide.html` is now a redirect to the article. Guide tile removed from the home page and Parent Tools page; stool chart stays and links to the article.
+- Linked from Health articles (NEW), Blog, Find by age, home-page guides strip (pinned), sitemap and shelf.

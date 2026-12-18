@@ -113,7 +113,6 @@
 
   <url><loc>https://childspecialistrohini.com/parent-tools/</loc></url>
   <url><loc>https://childspecialistrohini.com/parent-tools/fever-chart.html</loc></url>
-  <url><loc>https://childspecialistrohini.com/parent-tools/constipation-guide.html</loc></url>
   <url><loc>https://childspecialistrohini.com/parent-tools/development-check.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://childspecialistrohini.com/parent-tools/golu-game.html</loc></url>
   <url>
@@ -239,5 +238,9 @@
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://childspecialistrohini.com/constipation-in-children.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
