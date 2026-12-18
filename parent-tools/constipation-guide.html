@@ -256,6 +256,7 @@ var STEPS = [
       return '<div class="eyebrow">'+t('Parent guide','माता-पिता के लिए')+'</div>'+
       '<h1>'+t('Helping your child with constipation','बच्चे की कब्ज़ में मदद')+'</h1>'+
       '<p class="lead">'+t('A 5-minute guide with small quizzes. Tap through at your own pace.','5 मिनट की गाइड, छोटे-छोटे सवालों के साथ। आराम से एक-एक करके देखें।')+'</p>'+
+      '<a href="stool-chart.html" style="display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border:2px solid var(--accent);border-radius:16px;text-decoration:none;color:inherit"><span style="font-size:28px" aria-hidden="true">📅</span><span style="flex:1"><b style="display:block;color:var(--accent)">'+t('Stool chart','पॉटी चार्ट')+'</b><small>'+t('Record your child’s stool every day and print a 15-day report for the doctor','रोज़ बच्चे की पॉटी दर्ज करें और डॉक्टर के लिए 15 दिन की रिपोर्ट छापें')+'</small></span><span aria-hidden="true" style="font-size:22px;color:var(--accent)">›</span></a>'+
       '';
     }
   },
@@ -466,6 +467,7 @@ var STEPS = [
         '<div><b>'+plan+'/'+PLAN.length+'</b><span>'+plain('Toilet plan','टॉयलेट प्लान')+'</span></div>'+
         '<div><b>'+(S.milk<=400?'✓':'!')+'</b><span>'+plain('Milk ≤ 400 ml','दूध ≤ 400 ml')+'</span></div>'+
       '</div>'+
+      '<p style="text-align:center"><a href="stool-chart.html" style="font-weight:700;color:var(--accent)">'+t('Record stools and print a 15-day report','पॉटी दर्ज करें और 15 दिन की रिपोर्ट छापें')+' →</a></p>'+
       '<div class="note">'+t('Remember the 3 keys: <b>fibre + water, toilet routine, daily medicine</b>. Be patient — it takes months, and follow-up visits matter.','3 बातें याद रखें: <b>फाइबर + पानी, टॉयलेट की आदत, रोज़ दवा</b>। धैर्य रखें — महीने लगते हैं, और फ़ॉलो-अप ज़रूरी है।')+'</div>'+
       '<div class="formbox">'+
         '<b style="font-family:var(--display);font-size:20px">'+t('Tell Dr. Mittal you have finished','डॉक्टर मित्तल को बताएँ कि आपने गाइड पूरी कर ली')+'</b>'+
