@@ -155,3 +155,9 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 - 2–18 tab now has 4 step buttons (YSTEPS a2, a6, a10, a13; st.ystep). Stage content lives in YS, YRULE, YPICKY, YREC (extra recipes 9 soya-paneer bhurji, 10 home protein shake), inserted before "/* ---------- state */" in both EN and HI pages.
 - 2–5: breastfeeding may continue; if breastfed, no outside milk as a drink; otherwise ~400 ml dairy. 13–18: protein powder and gym, dieting and body image, energy drinks, exams, anaemia. Iron tablets only "as advised by your doctor".
 - Picky-eating meals now 15–20 min and 8–15 tries (1–2 and 2–18). New images: y10-after-school-snack, y13-protein-foods, y13-family-dinner. noscript regenerated for 1–2 and all four 2–18 stages.
+
+### 18 Dec 2026: development and learning check
+- New page parent-tools/development-check.html (EN/HI, self-contained). Three parent problems: "Not talking yet" (talk: understanding, speaking, connecting with people, other signs; 1–6 y), "Very naughty, cannot sit still, does not pay attention" (attention; 4–14 y), "Weak in studies" (learn; UKG–class 9).
+- By Dr. Mittal's choice no condition names (autism, ADHD, dyslexia, M-CHAT) appear anywhere parents can see, including links (?check=talk|attention|learn). Questions are our own wording; M-CHAT-R, Vanderbilt and SDQ are copyrighted and must not be put online without a licence.
+- Results are green or orange only. "talk" patterns: speech / both / social / watch / soon (lost skills or hearing doubt). Summary shows Understanding, Speaking and Connecting counts for the doctor.
+- Linked from parent-tools/index.html and sitemap.xml.
