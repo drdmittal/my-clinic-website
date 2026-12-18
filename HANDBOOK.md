@@ -178,3 +178,9 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 - Doctor's rule: no interpretation in the report (no hard/normal/loose grouping, no warning boxes). It only counts each Bristol type (days and times) and days with no stool, plus a day-by-day table (number of stools, time → type).
 - Home page, Parent Tools page and the constipation article now say "share the report as PDF" instead of "15-day report".
 - Later on 18 Dec: the report covers entries since the last "visit done" mark (`state.visits`, with an undo), or the latest 30 days if no visit is marked. There's a month-by-month table of all records (days recorded, days with no stool, times of each Bristol type 1–7 under a "Bristol stool type" heading, plus a key). A reminder tells parents to save or send the PDF after every visit. Storage cap is 3000 entries. The article link in the report is clickable.
+
+### 19 Dec 2026: bedwetting chart (starting / diagnostic tool)
+- New `parent-tools/bedwetting-chart.html` (noindex, EN/HI, localStorage key `bedwettingV1`), listed on the Parent Tools page only, not on the home page. The doctor plans to put it behind a login later.
+- Three steps: 20 yes/no questions plus age (years + months dropdowns), sex and usual wet nights a week; a 2-day day diary (drinks and voids in ml, urgency, first void on waking, wet pants); a 14-night diary (wet/dry, times, diaper grams, first morning void, woke to void).
+- Report: EBC = (completed years + 1) × 30 ml, capped at age 12. MVV excludes the first morning void; small < 65% EBC, large > 150%. Nocturnal polyuria = night urine > 130% EBC on most measured wet nights. Frequent = 4 or more wet nights a week. Summary lines cover primary/secondary, MNE/NMNE with reasons, associated problems and warning signs. Print/PDF any time.
+- Deliberately diagnostic only: no follow-up or treatment tracking (doctor's decision; a follow-up tool may come later).

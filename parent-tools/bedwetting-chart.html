@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bedwetting Chart: Questions, Day Diary and 14-Night Diary | Dr. Dinesh Mittal, Rohini</title>
+<meta name="description" content="Bedwetting (enuresis) chart for parents: a few questions, a 2-day drinking and urine diary and a 14-night wet or dry diary, with a report to show the doctor.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="canonical" href="https://childspecialistrohini.com/parent-tools/bedwetting-chart.html">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-768Y52R8SC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-768Y52R8SC');
+</script>
+<script src="/site-nav.js" defer></script>
+<style>
+/* Layout: phone column. Header, a 3-step progress strip, then one card per step (questions, 2-day day diary, 14-night diary), then the doctor report with a Print / PDF button, and warning signs last. */
+:root{
+  --bg:#eef3fa; --surface:#ffffff; --ink:#14243a; --muted:#53617a; --line:#d6e0ee;
+  --accent:#2160b0; --accent-soft:#e2ecfa; --drop:#2f8fd6; --drop-soft:#e1f1fc;
+  --good:#23804a; --good-soft:#e2f3e8; --bad:#c2362b; --bad-soft:#fbe7e5; --warn:#a85a0c; --warn-soft:#fdf0e1;
+  --display:'Baloo 2','Mukta',system-ui,sans-serif; --body:'Mukta',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1726; --surface:#18233a; --ink:#e7eefb; --muted:#a9b6cf; --line:#2c3a58;
+  --accent:#8db8ff; --accent-soft:#1f3253; --drop:#7cc3f5; --drop-soft:#16314a;
+  --good:#5fd08b; --good-soft:#163524; --bad:#ff8a7f; --bad-soft:#3d1d1a; --warn:#f2a65a; --warn-soft:#3a2a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1726; --surface:#18233a; --ink:#e7eefb; --muted:#a9b6cf; --line:#2c3a58;
+  --accent:#8db8ff; --accent-soft:#1f3253; --drop:#7cc3f5; --drop-soft:#16314a;
+  --good:#5fd08b; --good-soft:#163524; --bad:#ff8a7f; --bad-soft:#3d1d1a; --warn:#f2a65a; --warn-soft:#3a2a17; color-scheme:dark}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font:800 18px var(--display);color:var(--accent)}
+.brand span{font-size:12.5px;color:var(--muted)}
+.lang{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--muted);font:600 14px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:28px} h2{font-size:22px} h3{font-size:18px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.steps a b{font:800 15px var(--display);color:var(--accent)}
+.steps a span{font-size:13.5px;color:var(--muted);line-height:1.25}
+.steps a.done{border-color:var(--good);background:var(--good-soft)}
+.steps a.done b{color:var(--good)}
+.q{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.q:first-child{border-top:0;padding-top:0}
+.q p{font-weight:600}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ans.two{grid-template-columns:1fr 1fr}
+.pill{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 6px;font:600 15px var(--body);cursor:pointer;min-height:44px}
+.pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15.5px}
+input,select{font:inherit;font-weight:500;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:46px;width:100%;box-sizing:border-box}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:700 17px var(--display);border:0;border-radius:14px;padding:12px 16px;min-height:50px;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--accent);border:2px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.kind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.note{background:var(--drop-soft);border-radius:12px;padding:11px 13px;font-size:15.5px}
+.warn{background:var(--bad-soft);border:2px solid var(--bad);border-radius:14px;padding:14px}
+.warn h2{color:var(--bad);font-size:20px}
+.msg{font-weight:700;min-height:1.2em}
+.msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:800;padding:7px 6px;border-bottom:2px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 6px;min-height:32px}
+ul.pts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.find{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}
+.find b{white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px;background:var(--accent-soft);color:var(--accent)}
+details.help summary{cursor:pointer;font-weight:700;color:var(--accent)}
+footer{max-width:640px;margin:14px auto 0;text-align:center;font-size:13px;color:var(--muted)}
+footer b{display:block;font:800 16px var(--display);color:var(--accent)}
+footer a{color:var(--accent);font-weight:700}
+#print-report{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0;font-size:11pt}
+  .app > *:not(#print-report), header, footer, #siteNav{display:none!important}
+  .app > #print-report{display:block!important}
+  #print-report .ph{display:flex;justify-content:space-between;border-bottom:2px solid #2160b0;padding-bottom:6px;margin-bottom:8px}
+  #print-report .ph b{font:800 15pt 'Baloo 2',Mukta,sans-serif;color:#2160b0}
+  #print-report table{font-size:10pt}
+  #print-report h3{font-size:12.5pt;margin:10px 0 4px}
+  #print-report .please{font-size:9pt;margin-top:12px;border-top:1px solid #999;padding-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="brand"><b>Dr. Dinesh Mittal Child Clinic</b><span>www.drdineshmittal.com</span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="hi">हिन्दी</button>
+  </div>
+</header>
+
+<div id="app"></div>
+<div id="print-report"></div>
+<noscript><p>Please turn on JavaScript to use this chart, or call the clinic on +91 81305 21456.</p></noscript>
+</div>
+
+<footer>
+  <b>Dr. Dinesh Mittal Child Clinic</b>
+  Dr. Dinesh Mittal, MBBS, DCH · Child Specialist · Delhi Medical Council Reg. No. DMC/R/00668<br>
+  H-34/69, Sector 3, Rohini, Delhi – 110085<br>
+  Phone: <span style="user-select:all;font-weight:700">+91 81305 21456</span><br>
+  Mon–Sat 10:00 AM–1:00 PM &amp; 6:00–8:30 PM · Sun 11:00 AM–12:00 PM<br>
+  <a href="https://www.drdineshmittal.com">www.drdineshmittal.com</a>
+</footer>
+
+<script>
+(function(){
+var KEY='bedwettingV1', NIGHTS=14, DAYS=2;
+var S={lang:'en', name:'', age:'', agem:'', sex:'', wpw:'', q:{}, day:[], night:[]};
+try{ var l0=localStorage.getItem('preferredClinicLang'); if(l0==='hi') S.lang='hi'; }catch(e){}
+try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv) Object.assign(S, sv); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function t(en,hi){ return S.lang==='hi' ? hi : en; }
+function T(x){ return t(x[0],x[1]); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return (n<10?'0':'')+n; }
+function dkey(d){ d=d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function fmt(k){ var p=k.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function short(k){ var p=k.split('-'); return p[2]+'/'+p[1]; }
+function nowHM(){ var d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function yesterday(){ var d=new Date(); d.setDate(d.getDate()-1); return dkey(d); }
+
+/* ---------- questions (daytime symptoms, onset, associated problems, warning signs) */
+var Q=[
+ {g:['About the bedwetting','बिस्तर गीला करने के बारे में']},
+ {id:'dry6',q:['Has your child ever been dry at night for 6 months or more in a row?','क्या बच्चा कभी लगातार 6 महीने या उससे ज़्यादा रात में सूखा रहा है?']},
+ {id:'many',q:['Does the bed get wet more than once in the same night?','क्या एक ही रात में एक से ज़्यादा बार बिस्तर गीला होता है?']},
+ {id:'hardwake',q:['Is your child very hard to wake up from sleep?','क्या बच्चे को नींद से जगाना बहुत मुश्किल है?']},
+ {id:'family',q:['Did a parent, brother or sister wet the bed after 5 years of age?','क्या माता-पिता या भाई-बहन ने 5 साल की उम्र के बाद बिस्तर गीला किया था?']},
+ {g:['During the day','दिन के समय']},
+ {id:'daywet',day:true,q:['Are the clothes wet during the day, even a few drops?','क्या दिन में कपड़े गीले होते हैं, थोड़ी बूँदें भी?']},
+ {id:'urgency',day:true,q:['Does your child suddenly need to rush to the toilet, or cannot hold urine?','क्या बच्चे को अचानक टॉयलेट भागना पड़ता है, या पेशाब रोक नहीं पाता?']},
+ {id:'holding',day:true,q:['Does your child hold urine by crossing legs, squatting, pressing the heel or jumping about?','क्या बच्चा टाँगें क्रॉस करके, बैठकर, एड़ी दबाकर या उछलकर पेशाब रोकता है?']},
+ {id:'often',day:true,q:['Does your child pass urine very often (8 or more times a day) or very rarely (3 or fewer)?','क्या बच्चा दिन में बहुत बार (8 या ज़्यादा) या बहुत कम (3 या कम) बार पेशाब करता है?']},
+ {id:'pain',day:true,q:['Pain or burning while passing urine?','पेशाब करते समय दर्द या जलन?']},
+ {id:'stream',day:true,flag:true,q:['Weak or broken stream, or has to push or strain to pass urine?','पेशाब की धार कमज़ोर या रुक-रुक कर, या ज़ोर लगाना पड़ता है?']},
+ {id:'dribble',flag:true,q:['Is the child damp all the time, with urine dribbling day and night?','क्या बच्चा हर समय गीला रहता है, दिन-रात पेशाब टपकता रहता है?']},
+ {g:['Other problems','दूसरी परेशानियाँ']},
+ {id:'const',q:['Hard stools, pain while passing stool, or stool fewer than 3 times a week?','सख़्त पॉटी, पॉटी में दर्द, या हफ़्ते में 3 से कम बार पॉटी?']},
+ {id:'soil',q:['Stool stains in the underwear?','चड्डी में पॉटी के दाग?']},
+ {id:'snore',q:['Snores loudly, or stops breathing for a few seconds in sleep?','ज़ोर से खर्राटे लेता है, या नींद में कुछ सेकंड साँस रुकती है?']},
+ {id:'thirst',q:['Very thirsty, drinks a lot, or wakes up at night to drink water?','बहुत प्यास लगती है, बहुत पानी पीता है, या रात में उठकर पानी पीता है?']},
+ {id:'weight',flag:true,q:['Recent weight loss or unusual tiredness?','हाल में वज़न घटा है या असामान्य थकान है?']},
+ {id:'uti',q:['Ever had a urine infection with fever?','कभी बुख़ार के साथ पेशाब का इन्फ़ेक्शन हुआ है?']},
+ {id:'behav',q:['Problems with attention, overactivity or behaviour?','ध्यान, ज़्यादा चंचलता या व्यवहार से जुड़ी परेशानी?']},
+ {id:'stress',q:['Any recent stress: new baby, new school, family problems?','हाल में कोई तनाव: नया बच्चा, नया स्कूल, घर की परेशानी?']},
+ {id:'tried',q:['Has any medicine or bedwetting alarm been tried before?','क्या पहले कोई दवा या बेडवेटिंग अलार्म आज़माया गया है?']}
+];
+
+/* ---------- calculations */
+function ageNum(){ var a=parseInt(S.age,10); return isNaN(a)?null:a; }  /* completed years */
+function ageMonths(){ var m=parseInt(S.agem,10); return isNaN(m)?0:m; }
+function ageText(){ var a=ageNum(); if(a===null) return '—'; var m=ageMonths(); return a+' '+t('years','साल')+(m? ' '+m+' '+t(m>1?'months':'month','महीने') : ''); }
+/* ICCS: expected bladder capacity = (age in completed years + 1) × 30 ml, up to age 12 */
+function ebc(){ var a=ageNum(); if(a===null) return null; return Math.min(a,12)*30+30; }
+function dayDates(){ var s={}; S.day.forEach(function(e){ s[e.d]=1; }); return Object.keys(s).sort(); }
+function nights(){ return S.night.slice().sort(function(a,b){ return a.d<b.d?-1:1; }); }
+function nightUrine(n){ var v=0, has=false; if(n.wet && n.nappy!=null && n.nappy!==''){ v+=+n.nappy; has=true; } if(n.morning!=null && n.morning!==''){ v+=+n.morning; has=true; } if(n.wet && (n.nappy==null||n.nappy==='')) return null; return has?v:null; }
+function calc(){
+  var r={ebc:ebc()}, dd=dayDates();
+  r.dayN=dd.length;
+  var voids=S.day.filter(function(e){ return e.k==='void'; });
+  r.voidsPerDay = dd.length ? voids.length/dd.length : null;
+  r.drinkPerDay = dd.length ? S.day.filter(function(e){ return e.k==='drink'; }).reduce(function(a,e){ return a+(+e.ml||0); },0)/dd.length : null;
+  var vv=voids.filter(function(e){ return !e.first && +e.ml>0; }).map(function(e){ return +e.ml; });
+  r.mvv = vv.length ? Math.max.apply(null,vv) : null;
+  r.mvvPct = (r.mvv!=null && r.ebc) ? Math.round(r.mvv/r.ebc*100) : null;
+  r.leaks = S.day.filter(function(e){ return e.k==='leak'; }).length;
+  r.urg = voids.filter(function(e){ return e.urg; }).length;
+  var ns=nights(); r.nN=ns.length; r.wet=ns.filter(function(n){ return n.wet; }).length;
+  r.multi=ns.filter(function(n){ return n.wet && +n.times>1; }).length;
+  r.woke=ns.filter(function(n){ return n.woke; }).length;
+  var nu=ns.map(function(n){ return {n:n,v:nightUrine(n)}; }).filter(function(x){ return x.v!=null && x.n.wet; });
+  r.nuN=nu.length;
+  r.nuMean = nu.length ? Math.round(nu.reduce(function(a,x){ return a+x.v; },0)/nu.length) : null;
+  r.nuMax = nu.length ? Math.max.apply(null,nu.map(function(x){ return x.v; })) : null;
+  r.npNights = r.ebc ? nu.filter(function(x){ return x.v > 1.3*r.ebc; }).length : 0;
+  // patterns
+  var dayQ=Q.filter(function(x){ return x.day && S.q[x.id]==='yes'; });
+  var diaryDay = r.leaks>0 || (r.voidsPerDay!=null && (r.voidsPerDay>=8 || r.voidsPerDay<=3)) || r.urg>0;
+  r.nmne = dayQ.length>0 || diaryDay;
+  r.dayReasons = dayQ.map(function(x){ return T(x.q); });
+  if(r.leaks>0) r.dayReasons.push(t('Daytime leaks in the diary: ','डायरी में दिन में पेशाब लीक: ')+r.leaks);
+  if(r.urg>0) r.dayReasons.push(t('Urgent voids in the diary: ','डायरी में अचानक लगी पेशाब: ')+r.urg);
+  if(r.voidsPerDay!=null && (r.voidsPerDay>=8 || r.voidsPerDay<=3)) r.dayReasons.push(t('Voids per day in the diary: ','डायरी में दिन में पेशाब: ')+r.voidsPerDay.toFixed(1));
+  r.secondary = S.q.dry6==='yes';
+  r.np = r.nuN ? (r.npNights*2 >= r.nuN) : null;
+  r.cap = r.mvvPct==null ? null : r.mvvPct<65 ? 'small' : r.mvvPct>150 ? 'large' : 'normal';
+  r.perWeek = r.nN ? r.wet/r.nN*7 : (S.wpw!==''? +S.wpw : null);
+  r.flags = Q.filter(function(x){ return x.flag && S.q[x.id]==='yes'; }).map(function(x){ return T(x.q); });
+  if(S.q.thirst==='yes' && S.q.weight==='yes') r.flags.push(t('Thirst with weight loss: check urine sugar soon.','प्यास के साथ वज़न घटना: जल्दी पेशाब में शुगर की जाँच।'));
+  if(S.q.pain==='yes' && S.q.uti==='yes') r.flags.push(t('Burning urine with past infection: check urine.','पहले इन्फ़ेक्शन के साथ पेशाब में जलन: पेशाब की जाँच।'));
+  return r;
+}
+
+/* ---------- render */
+var dmlDraft='';
+var kindSel='void', urgSel=false, firstSel=false, nightSel=null, draft={};
+function stepState(){ var qn=Q.filter(function(x){return x.id;}), done=qn.filter(function(x){ return S.q[x.id]; }).length; return {q:done, qN:qn.length, d:dayDates().length, n:S.night.length}; }
+function stepsHTML(){ var st=stepState();
+  return '<div class="steps"><a href="#s1" class="'+(st.q===st.qN&&S.age?'done':'')+'"><b>1 · '+t('Questions','सवाल')+'</b><span>'+st.q+' / '+st.qN+'</span></a>'+
+     '<a href="#s2" class="'+(st.d>=DAYS?'done':'')+'"><b>2 · '+t('Day diary','दिन की डायरी')+'</b><span>'+st.d+' / '+DAYS+' '+t('days','दिन')+'</span></a>'+
+     '<a href="#s3" class="'+(st.n>=NIGHTS?'done':'')+'"><b>3 · '+t('Night diary','रात की डायरी')+'</b><span>'+st.n+' / '+NIGHTS+' '+t('nights','रातें')+'</span></a></div>';
+}
+function reportInner(r){ return '<h2>'+t('Report for the doctor','डॉक्टर के लिए रिपोर्ट')+'</h2>'+
+     '<p class="muted">'+t('You can print or save it any time; the more you fill in, the more useful it is.','इसे कभी भी प्रिंट या सेव कर सकते हैं; जितना ज़्यादा भरेंगे, उतना ज़्यादा काम आएगी।')+'</p>'+
+     reportHTML(r,false)+
+     '<button type="button" class="btn" id="print-btn">'+t('Print or save as PDF','प्रिंट या PDF सेव करें')+'</button>'+
+     '<p class="small">'+t('Entries stay only on this phone. Save or send the PDF after each visit.','प्रविष्टियाँ सिर्फ़ इसी फ़ोन में रहती हैं। हर विज़िट के बाद PDF सेव करें या भेजें।')+'</p>'+
+     '<details class="help"><summary>'+t('Start again (clear everything)','फिर से शुरू करें (सब मिटाएँ)')+'</summary><p style="margin:8px 0">'+t('This deletes all answers and diaries on this phone.','इससे इस फ़ोन के सारे जवाब और डायरी मिट जाएँगे।')+'</p><button type="button" class="btn ghost" id="clear">'+t('Yes, clear everything','हाँ, सब मिटाएँ')+'</button></details>'; }
+function render(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===S.lang)); });
+  var st=stepState(), r=calc(), h='';
+  h+='<section class="card"><p class="small" style="font-weight:800;letter-spacing:.06em;color:var(--accent)">'+t('BEDWETTING CHART','बिस्तर गीला करने का चार्ट')+'</p>'+
+     '<h1>'+t('Help us understand your child’s bedwetting','बच्चे के बिस्तर गीला करने को समझने में हमारी मदद करें')+'</h1>'+
+     '<p>'+t('Three simple steps. When they are done, print or save the report as a PDF and show it to Dr. Mittal. Bedwetting is common and treatable. It is never the child’s fault.','तीन आसान कदम। पूरे होने पर रिपोर्ट प्रिंट करें या PDF सेव करें और डॉ. मित्तल को दिखाएँ। बिस्तर गीला करना आम है और इसका इलाज होता है। इसमें बच्चे की कोई गलती नहीं है।')+'</p>'+
+     stepsHTML()+'</section>';
+
+  // step 1
+  h+='<section class="card" id="s1"><h2>'+t('1. A few questions','1. कुछ सवाल')+'</h2>'+
+     '<label>'+t('Child’s name','बच्चे का नाम')+'<input id="f-name" value="'+esc(S.name)+'" maxlength="60" autocomplete="off"></label>'+
+     '<div class="grid2"><label>'+t('Age: years','उम्र: साल')+'<select id="f-age"><option value="">'+t('Choose','चुनें')+'</option>'+(function(){ var o=''; for(var y=4;y<=18;y++) o+='<option value="'+y+'"'+(String(S.age)===String(y)?' selected':'')+'>'+y+'</option>'; return o; })()+'</select></label>'+
+     '<label>'+t('and months','और महीने')+'<select id="f-agem">'+(function(){ var o=''; for(var m=0;m<=11;m++) o+='<option value="'+m+'"'+(String(S.agem||0)===String(m)?' selected':'')+'>'+m+'</option>'; return o; })()+'</select></label></div>'+
+     '<div class="grid2"><label>'+t('Boy or girl','लड़का या लड़की')+'<select id="f-sex"><option value=""'+(S.sex?'':' selected')+'>'+t('Choose','चुनें')+'</option><option value="b"'+(S.sex==='b'?' selected':'')+'>'+t('Boy','लड़का')+'</option><option value="g"'+(S.sex==='g'?' selected':'')+'>'+t('Girl','लड़की')+'</option></select></label>'+
+     '<label>'+t('Wet nights in a usual week (0–7)','आम हफ़्ते में गीली रातें (0–7)')+'<input id="f-wpw" type="number" inputmode="numeric" min="0" max="7" value="'+esc(S.wpw)+'"></label></div><div>';
+  Q.forEach(function(x){
+    if(x.g){ h+='</div><h3 style="margin-top:6px">'+T(x.g)+'</h3><div>'; return; }
+    var v=S.q[x.id];
+    h+='<div class="q"><p>'+T(x.q)+'</p><div class="ans">'+[['yes',t('Yes','हाँ')],['no',t('No','नहीं')],['unsure',t('Not sure','पता नहीं')]].map(function(o){ return '<button type="button" class="pill" data-q="'+x.id+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div></div>';
+  });
+  h+='</div></section>';
+
+  // step 2
+  var dd=dayDates(), today=dkey();
+  h+='<section class="card" id="s2"><h2>'+t('2. Day diary: what goes in and what comes out (2 days)','2. दिन की डायरी: कितना पिया, कितना पेशाब (2 दिन)')+'</h2>'+
+     '<p class="note">'+t('Do this on 2 holidays, from waking up to bedtime. Use a measuring jug or a feeding bottle with ml marks. Every time your child drinks, write how much. Every time your child passes urine, collect it in the jug and write how much. Two days in a row are not needed.','यह 2 छुट्टी के दिन करें, उठने से सोने तक। ml निशान वाला मग या दूध की बोतल इस्तेमाल करें। हर बार बच्चा जो पिए, कितना पिया लिखें। हर बार पेशाब करे तो मग में लेकर कितना हुआ लिखें। दोनों दिन लगातार होना ज़रूरी नहीं।')+'</p>'+
+     '<div class="kind">'+[['void','🚽 '+t('Urine','पेशाब')],['drink','🥛 '+t('Drink','पानी/दूध')],['leak','💧 '+t('Wet pants','कपड़े गीले')]].map(function(o){ return '<button type="button" class="pill" data-kind="'+o[0]+'" aria-pressed="'+(kindSel===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>'+
+     '<div class="grid2"><label>'+t('Time','समय')+'<input id="d-time" type="time" value="'+nowHM()+'"></label>'+
+     (kindSel!=='leak' ? '<label>'+(kindSel==='void'?t('Urine (ml)','पेशाब (ml)'):t('Drink (ml)','कितना पिया (ml)'))+'<input id="d-ml" type="number" inputmode="numeric" min="0" max="2000" placeholder="ml" value="'+esc(dmlDraft)+'"></label>' : '<span></span>')+'</div>';
+  if(kindSel==='void') h+='<div class="ans two"><button type="button" class="pill" id="d-urg" aria-pressed="'+urgSel+'">⚡ '+t('Had to rush','अचानक भागना पड़ा')+'</button><button type="button" class="pill" id="d-first" aria-pressed="'+firstSel+'">🌅 '+t('First urine after waking','सुबह उठकर पहली पेशाब')+'</button></div>';
+  h+='<button type="button" class="btn" id="d-add">'+t('Add','जोड़ें')+'</button><p class="msg" id="d-msg" aria-live="polite"></p>';
+  if(S.day.length){
+    h+='<div class="tw"><table><thead><tr><th>'+t('Date','तारीख़')+'</th><th>'+t('Time','समय')+'</th><th>'+t('What','क्या')+'</th><th class="n">ml</th><th></th></tr></thead><tbody>';
+    S.day.slice().sort(function(a,b){ return (a.d+a.t)<(b.d+b.t)?1:-1; }).forEach(function(e){
+      var w = e.k==='void' ? '🚽 '+t('Urine','पेशाब')+(e.urg?' ⚡':'')+(e.first?' 🌅':'') : e.k==='drink' ? '🥛 '+t('Drink','पिया') : '💧 '+t('Wet pants','कपड़े गीले');
+      h+='<tr><td>'+short(e.d)+'</td><td>'+esc(e.t)+'</td><td>'+w+'</td><td class="n">'+(e.k==='leak'?'–':esc(e.ml))+'</td><td><button type="button" class="x" data-deld="'+e.id+'" aria-label="'+t('Delete','हटाएँ')+'">×</button></td></tr>';
+    });
+    h+='</tbody></table></div><p class="small">⚡ '+t('had to rush','अचानक भागना पड़ा')+' · 🌅 '+t('first urine after waking','सुबह उठकर पहली पेशाब')+'</p>';
+  }
+  h+='</section>';
+
+  // step 3
+  var nd0=S.night.filter(function(n){ return n.d===nightSel; })[0] || {}, nd={}; Object.keys(nd0).forEach(function(k){ nd[k]=nd0[k]; }); Object.keys(draft).forEach(function(k){ nd[k]=draft[k]; });
+  var defNight = nightSel || yesterday();
+  h+='<section class="card" id="s3"><h2>'+t('3. Night diary (14 nights)','3. रात की डायरी (14 रातें)')+'</h2>'+
+     '<p class="note">'+t('Every morning, fill in last night. If you can, weigh the wet diaper or pull-up on a kitchen scale and subtract the weight of a dry one: 1 gram = 1 ml of urine. Also measure the first urine after waking. Do not wake the child to pass urine during these 14 nights.','हर सुबह पिछली रात भरें। हो सके तो गीले डायपर या पुल-अप को रसोई के तराज़ू पर तौलें और सूखे डायपर का वज़न घटाएँ: 1 ग्राम = 1 ml पेशाब। सुबह उठकर पहली पेशाब भी नापें। इन 14 रातों में बच्चे को पेशाब के लिए न जगाएँ।')+'</p>'+
+     '<label>'+t('Night of (the evening date)','किस रात (शाम की तारीख़)')+'<input id="n-date" type="date" value="'+defNight+'" max="'+today+'"></label>'+
+     '<div class="ans two"><button type="button" class="pill" data-wet="0" aria-pressed="'+(nd.wet===false)+'">☀️ '+t('Dry night','सूखी रात')+'</button><button type="button" class="pill" data-wet="1" aria-pressed="'+(nd.wet===true)+'">💧 '+t('Wet night','गीली रात')+'</button></div>'+
+     '<div class="grid2"><label>'+t('How many times wet','कितनी बार गीला')+'<input id="n-times" type="number" inputmode="numeric" min="0" max="5" value="'+esc(nd.times==null?'':nd.times)+'"></label>'+
+     '<label>'+t('Diaper weight gain (g), if used','डायपर का बढ़ा वज़न (ग्राम), अगर पहना')+'<input id="n-nappy" type="number" inputmode="numeric" min="0" max="2000" value="'+esc(nd.nappy==null?'':nd.nappy)+'"></label></div>'+
+     '<div class="grid2"><label>'+t('First morning urine (ml)','सुबह की पहली पेशाब (ml)')+'<input id="n-morning" type="number" inputmode="numeric" min="0" max="1500" value="'+esc(nd.morning==null?'':nd.morning)+'"></label>'+
+     '<label>'+t('Woke up by himself/herself to pass urine?','पेशाब के लिए खुद उठा/उठी?')+'<select id="n-woke"><option value="0"'+(nd.woke?'':' selected')+'>'+t('No','नहीं')+'</option><option value="1"'+(nd.woke?' selected':'')+'>'+t('Yes','हाँ')+'</option></select></label></div>'+
+     '<button type="button" class="btn" id="n-save">'+t('Save this night','यह रात सेव करें')+'</button><p class="msg" id="n-msg" aria-live="polite"></p>';
+  if(S.night.length){
+    h+='<div class="tw"><table><thead><tr><th>'+t('Night','रात')+'</th><th>'+t('Wet?','गीला?')+'</th><th class="n">'+t('Times','बार')+'</th><th class="n">'+t('Diaper g','डायपर ग्रा.')+'</th><th class="n">'+t('Morning ml','सुबह ml')+'</th><th></th></tr></thead><tbody>';
+    nights().reverse().forEach(function(n){
+      h+='<tr><td>'+short(n.d)+'</td><td>'+(n.wet?'💧 '+t('Wet','गीली'):'☀️ '+t('Dry','सूखी'))+(n.woke?' · '+t('woke','उठा'):'')+'</td><td class="n">'+(n.wet?esc(n.times||1):'–')+'</td><td class="n">'+(n.nappy!=null&&n.nappy!==''?esc(n.nappy):'–')+'</td><td class="n">'+(n.morning!=null&&n.morning!==''?esc(n.morning):'–')+'</td><td><button type="button" class="x" data-deln="'+n.d+'" aria-label="'+t('Delete','हटाएँ')+'">×</button></td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  h+='</section>';
+
+  // report
+  h+='<section class="card" id="s4">'+reportInner(r)+'</section>';
+
+  // home tips
+  h+='<section class="card"><h2>'+t('What helps at home, from today','आज से घर पर क्या मदद करता है')+'</h2><ul class="pts">'+
+   [['Never scold or punish. Children do not wet the bed on purpose. Praise dry nights, and also praise following the routine.','कभी न डाँटें, न सज़ा दें। बच्चे जानबूझकर बिस्तर गीला नहीं करते। सूखी रात की तारीफ़ करें, और दिनचर्या मानने की भी।'],
+    ['Drinks: give most water in the morning and afternoon at school. Keep evening drinks small, and nothing in the last hour before bed.','पानी: ज़्यादातर पानी सुबह और दोपहर में (स्कूल में भी)। शाम को कम, और सोने से पहले आख़िरी एक घंटे में कुछ नहीं।'],
+    ['No tea, coffee, cola, chocolate drinks or fizzy drinks, especially in the evening.','चाय, कॉफ़ी, कोला, चॉकलेट ड्रिंक या सोडा नहीं, ख़ासकर शाम को।'],
+    ['Pass urine regularly through the day (about 5–7 times) and always just before sleeping.','दिन में नियमित पेशाब (लगभग 5–7 बार) और सोने से ठीक पहले हमेशा।'],
+    ['Treat constipation: it is a common hidden cause of wetting.','कब्ज़ का इलाज करें: यह गीला करने का एक आम छिपा कारण है।'],
+    ['Keep a clear path and a night light to the toilet. Use a waterproof sheet.','टॉयलेट तक रास्ता साफ़ रखें और हल्की रोशनी रखें। वॉटरप्रूफ़ चादर बिछाएँ।'],
+    ['Do not give medicines for bedwetting without the doctor’s advice.','डॉक्टर की सलाह के बिना बिस्तर गीला करने की दवा न दें।']].map(function(x){ return '<li>'+T(x)+'</li>'; }).join('')+'</ul></section>';
+
+  // warning signs last
+  h+='<section class="warn"><h2>'+t('See the doctor soon if','जल्दी डॉक्टर को दिखाएँ अगर')+'</h2><ul class="pts" style="margin-top:8px">'+
+   [['Much more thirsty and passing a lot of urine, with weight loss or tiredness','बहुत ज़्यादा प्यास और ज़्यादा पेशाब, साथ में वज़न घटना या थकान'],
+    ['Burning or pain while passing urine, with fever','बुख़ार के साथ पेशाब में जलन या दर्द'],
+    ['Damp all the time, with urine dribbling day and night','हर समय गीला, दिन-रात पेशाब टपकना'],
+    ['Weak stream, or having to strain to pass urine','पेशाब की धार कमज़ोर, या ज़ोर लगाना पड़ना'],
+    ['Wetting starts again after being dry for months, along with other worrying changes','महीनों सूखा रहने के बाद फिर गीला करना शुरू, साथ में दूसरे चिंताजनक बदलाव']].map(function(x){ return '<li>'+T(x)+'</li>'; }).join('')+'</ul></section>';
+
+  document.getElementById('app').innerHTML=h;
+  document.getElementById('print-report').innerHTML=printHTML(r);
+}
+
+function line(k,v){ return '<b>'+k+'</b><span>'+v+'</span>'; }
+function reportHTML(r,print){
+  var na=t('not yet recorded','अभी दर्ज नहीं'), h='';
+  var ag=ageNum();
+  h+='<h3>'+t('Child','बच्चा')+'</h3><div class="find">'+
+    line(t('Name','नाम'), esc(S.name||'—'))+
+    line(t('Age','उम्र'), ageText())+
+    line(t('Sex','लिंग'), S.sex==='b'?t('Boy','लड़का'):S.sex==='g'?t('Girl','लड़की'):'—')+
+    line(t('Expected bladder capacity','अपेक्षित मूत्राशय क्षमता'), r.ebc? r.ebc+' ml <span class="small">((age+1)×30)</span>' : '—')+'</div>';
+  h+='<h3>'+t('Night diary','रात की डायरी')+'</h3><div class="find">'+
+    line(t('Nights recorded','दर्ज रातें'), r.nN? r.nN+' / '+NIGHTS : na)+
+    (r.nN? line(t('Wet nights','गीली रातें'), r.wet+' / '+r.nN+' ('+(r.wet/r.nN*7).toFixed(1)+' '+t('per week','प्रति हफ़्ता')+')') : (S.wpw!==''? line(t('Wet nights (parent’s estimate)','गीली रातें (माता-पिता का अनुमान)'), esc(S.wpw)+' '+t('per week','प्रति हफ़्ता')) : ''))+
+    (r.nN? line(t('Wet more than once a night','एक रात में एक से ज़्यादा बार'), r.multi+' '+t('nights','रातें')) : '')+
+    (r.nN? line(t('Woke by self to void','पेशाब के लिए खुद उठा'), r.woke+' '+t('nights','रातें')) : '')+
+    line(t('Night urine on wet nights (diaper g + morning ml)','गीली रातों में रात का पेशाब (डायपर ग्रा. + सुबह ml)'), r.nuN? t('mean ','औसत ')+r.nuMean+' ml, '+t('max ','अधिकतम ')+r.nuMax+' ml ('+r.nuN+' '+t('nights measured','रातें नापी')+')'+(r.ebc? '; '+r.npNights+' '+t('nights above 130% of expected capacity','रातें अपेक्षित क्षमता के 130% से ऊपर'):'') : na)+'</div>';
+  h+='<h3>'+t('Day diary','दिन की डायरी')+'</h3><div class="find">'+
+    line(t('Days recorded','दर्ज दिन'), r.dayN? r.dayN+' / '+DAYS : na)+
+    (r.dayN? line(t('Voids per day','दिन में पेशाब'), r.voidsPerDay.toFixed(1))+
+      line(t('Fluid intake per day','दिन में कुल पानी/दूध'), Math.round(r.drinkPerDay)+' ml')+
+      line(t('Largest void (not first morning)','सबसे बड़ी पेशाब (सुबह की पहली छोड़कर)'), r.mvv!=null? r.mvv+' ml'+(r.mvvPct!=null?' ('+r.mvvPct+'% '+t('of expected','अपेक्षित का')+')':'') : '—')+
+      line(t('Urgent voids','अचानक लगी पेशाब'), r.urg)+
+      line(t('Daytime wet pants','दिन में कपड़े गीले'), r.leaks) : '')+'</div>';
+  var yes=Q.filter(function(x){ return x.id && S.q[x.id]==='yes'; }).map(function(x){ return T(x.q); });
+  h+='<h3>'+t('Answered “Yes”','“हाँ” वाले जवाब')+'</h3>'+(yes.length? '<ul class="pts">'+yes.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>' : '<p class="muted">—</p>');
+  // pattern summary
+  var p=[];
+  p.push((r.secondary? t('Secondary (was dry for 6 months or more before)','सेकेंडरी (पहले 6 महीने या ज़्यादा सूखा रहा)') : S.q.dry6==='no'? t('Primary (never dry for 6 months)','प्राइमरी (कभी 6 महीने सूखा नहीं रहा)') : t('Primary or secondary: not answered','प्राइमरी या सेकेंडरी: जवाब नहीं')));
+  p.push(r.nmne? t('Non-monosymptomatic: daytime bladder symptoms present','नॉन-मोनोसिम्प्टोमैटिक: दिन में भी पेशाब से जुड़े लक्षण') : t('Monosymptomatic: no daytime bladder symptoms reported','मोनोसिम्प्टोमैटिक: दिन में पेशाब से जुड़ा कोई लक्षण नहीं'));
+  p.push(r.np===null? t('Nocturnal polyuria: needs night urine measurements','रात में ज़्यादा पेशाब (नॉक्टर्नल पॉलीयूरिया): रात के पेशाब का माप चाहिए') : r.np? t('Nocturnal polyuria: yes (night urine above 130% of expected capacity on most measured nights)','नॉक्टर्नल पॉलीयूरिया: हाँ (ज़्यादातर नापी रातों में रात का पेशाब अपेक्षित क्षमता के 130% से ऊपर)') : t('Nocturnal polyuria: no','नॉक्टर्नल पॉलीयूरिया: नहीं'));
+  p.push(r.cap===null? t('Bladder capacity: needs the day diary','मूत्राशय क्षमता: दिन की डायरी चाहिए') : r.cap==='small'? t('Bladder capacity: reduced (largest void below 65% of expected)','मूत्राशय क्षमता: कम (सबसे बड़ी पेशाब अपेक्षित के 65% से कम)') : r.cap==='large'? t('Bladder capacity: large (above 150% of expected)','मूत्राशय क्षमता: ज़्यादा (अपेक्षित के 150% से ऊपर)') : t('Bladder capacity: normal for age','मूत्राशय क्षमता: उम्र के हिसाब से सामान्य'));
+  if(r.perWeek!=null) p.push(r.perWeek>=4? t('Frequent: 4 or more wet nights a week','बार-बार: हफ़्ते में 4 या ज़्यादा गीली रातें') : t('Infrequent: fewer than 4 wet nights a week','कम: हफ़्ते में 4 से कम गीली रातें'));
+  var assoc=[]; if(S.q['const']==='yes'||S.q.soil==='yes') assoc.push(t('constipation','कब्ज़')); if(S.q.snore==='yes') assoc.push(t('snoring','खर्राटे')); if(S.q.thirst==='yes') assoc.push(t('thirst / high intake','प्यास / ज़्यादा पानी')); if(S.q.behav==='yes') assoc.push(t('attention or behaviour','ध्यान या व्यवहार')); if(S.q.uti==='yes') assoc.push(t('past urine infection','पहले पेशाब का इन्फ़ेक्शन')); if(S.q.stress==='yes') assoc.push(t('recent stress','हाल का तनाव'));
+  if(assoc.length) p.push(t('Also present: ','साथ में: ')+assoc.join(', '));
+  h+='<h3>'+t('Summary of findings','नतीजों का सार')+'</h3><ul class="pts">'+p.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
+  if(r.nmne && r.dayReasons.length) h+='<p class="small" style="margin-top:4px">'+t('Daytime symptoms: ','दिन के लक्षण: ')+r.dayReasons.map(esc).join(' · ')+'</p>';
+  if(r.flags.length) h+='<div class="warn" style="margin-top:8px;padding:10px"><b style="color:var(--bad)">'+t('Please mention these to the doctor soon:','ये बातें डॉक्टर को जल्दी बताएँ:')+'</b><ul class="pts">'+r.flags.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
+  return h;
+}
+function printHTML(r){
+  var dd=dayDates();
+  var h='<div class="ph"><div><b>Dr. Dinesh Mittal Child Clinic</b><br><span style="font-size:9.5pt">Dr. Dinesh Mittal, MBBS, DCH · DMC/R/00668 · H-34/69, Sector 3, Rohini, Delhi 110085 · +91 81305 21456</span></div><span style="text-align:right"><b style="font-size:12pt;color:#000">'+t('Bedwetting report','बिस्तर गीला करने की रिपोर्ट')+'</b><br><span style="font-size:9.5pt">'+t('Printed ','छपाई ')+fmt(dkey())+'</span></span></div>';
+  h+=reportHTML(r,true);
+  if(S.night.length){
+    h+='<h3>'+t('Night by night','रात-दर-रात')+'</h3><table><thead><tr><th>'+t('Night','रात')+'</th><th>'+t('Wet?','गीला?')+'</th><th class="n">'+t('Times','बार')+'</th><th class="n">'+t('Diaper g','डायपर ग्रा.')+'</th><th class="n">'+t('Morning ml','सुबह ml')+'</th><th>'+t('Woke to void','पेशाब के लिए उठा')+'</th></tr></thead><tbody>';
+    nights().forEach(function(n){ h+='<tr><td>'+short(n.d)+'</td><td>'+(n.wet?t('Wet','गीली'):t('Dry','सूखी'))+'</td><td class="n">'+(n.wet?(n.times||1):'–')+'</td><td class="n">'+(n.nappy!=null&&n.nappy!==''?n.nappy:'–')+'</td><td class="n">'+(n.morning!=null&&n.morning!==''?n.morning:'–')+'</td><td>'+(n.woke?t('Yes','हाँ'):'–')+'</td></tr>'; });
+    h+='</tbody></table>';
+  }
+  if(S.day.length){
+    h+='<h3>'+t('Day diary entries','दिन की डायरी')+'</h3><table><thead><tr><th>'+t('Date','तारीख़')+'</th><th>'+t('Time','समय')+'</th><th>'+t('Entry','क्या')+'</th><th class="n">ml</th></tr></thead><tbody>';
+    S.day.slice().sort(function(a,b){ return (a.d+a.t)<(b.d+b.t)?-1:1; }).forEach(function(e){ h+='<tr><td>'+short(e.d)+'</td><td>'+esc(e.t)+'</td><td>'+(e.k==='void'?t('Urine','पेशाब')+(e.urg?t(' (urgent)',' (अचानक)'):'')+(e.first?t(' (first on waking)',' (सुबह की पहली)'):''):e.k==='drink'?t('Drink','पिया'):t('Wet pants','कपड़े गीले'))+'</td><td class="n">'+(e.k==='leak'?'–':esc(e.ml))+'</td></tr>'; });
+    h+='</tbody></table>';
+  }
+  h+='<p class="please">'+t('Information recorded by parents for the doctor. It is not a diagnosis. Dr. Dinesh Mittal, MBBS, DCH · www.drdineshmittal.com','माता-पिता द्वारा डॉक्टर के लिए दर्ज जानकारी। यह निदान नहीं है। डॉ. दिनेश मित्तल, MBBS, DCH · www.drdineshmittal.com')+'</p>';
+  return h;
+}
+
+/* ---------- events */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.lang){ S.lang=b.dataset.lang; try{ localStorage.setItem('preferredClinicLang',S.lang); }catch(x){} save(); render(); return; }
+  if(b.dataset.q){ S.q[b.dataset.q]=b.dataset.v; save(); b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); refreshTop(); return; }
+  if(b.dataset.kind){ kindSel=b.dataset.kind; urgSel=false; firstSel=false; renderKeep('s2'); return; }
+  if(b.id==='d-urg'){ urgSel=!urgSel; b.setAttribute('aria-pressed',String(urgSel)); return; }
+  if(b.id==='d-first'){ firstSel=!firstSel; b.setAttribute('aria-pressed',String(firstSel)); return; }
+  if(b.id==='d-add'){
+    var tm=document.getElementById('d-time').value||nowHM(), mlI=document.getElementById('d-ml'), ml=mlI?parseFloat(mlI.value):null, m=document.getElementById('d-msg');
+    if(kindSel!=='leak' && (isNaN(ml)||ml<=0)){ m.className='msg err'; m.textContent=t('Write the amount in ml.','मात्रा ml में लिखें।'); return; }
+    if(ml>2000){ m.className='msg err'; m.textContent=t('That amount looks too large. Check it.','यह मात्रा बहुत ज़्यादा लगती है। जाँचें।'); return; }
+    var dds=dayDates(), td=dkey();
+    if(dds.length>=DAYS && dds.indexOf(td)<0){ m.className='msg err'; m.textContent=t('Two days are already recorded. Delete one day to record another.','दो दिन पहले ही दर्ज हैं। दूसरा दिन दर्ज करने के लिए एक दिन हटाएँ।'); return; }
+    S.day.push({id:Date.now(), d:td, t:tm, k:kindSel, ml:kindSel==='leak'?null:Math.round(ml), urg:kindSel==='void'&&urgSel, first:kindSel==='void'&&firstSel});
+    urgSel=false; firstSel=false; dmlDraft=''; save(); renderKeep('s2');
+    var m2=document.getElementById('d-msg'); m2.className='msg ok'; m2.textContent=t('Added.','जोड़ दिया।'); return;
+  }
+  if(b.dataset.deld){ S.day=S.day.filter(function(x){ return String(x.id)!==b.dataset.deld; }); save(); renderKeep('s2'); return; }
+  if(b.dataset.wet){ draft.wet = b.dataset.wet==='1'; document.querySelectorAll('[data-wet]').forEach(function(x){ x.setAttribute('aria-pressed',String(x.dataset.wet===b.dataset.wet)); }); return; }
+  if(b.id==='n-save'){
+    var d=document.getElementById('n-date').value, sel=document.querySelector('[data-wet][aria-pressed="true"]'), m3=document.getElementById('n-msg');
+    if(!sel && draft.wet!=null) sel={dataset:{wet:draft.wet?'1':'0'}};
+    if(!d){ m3.className='msg err'; m3.textContent=t('Choose the night.','रात चुनें।'); return; }
+    if(!sel){ m3.className='msg err'; m3.textContent=t('Choose dry or wet.','सूखी या गीली चुनें।'); return; }
+    var wet=sel.dataset.wet==='1', times=parseInt(document.getElementById('n-times').value,10), nap=document.getElementById('n-nappy').value, mor=document.getElementById('n-morning').value;
+    var rec={d:d, wet:wet, times:wet?(isNaN(times)||times<1?1:times):0, nappy:wet&&nap!==''?Math.round(+nap):null, morning:mor!==''?Math.round(+mor):null, woke:document.getElementById('n-woke').value==='1'};
+    S.night=S.night.filter(function(n){ return n.d!==d; }); S.night.push(rec);
+    if(S.night.length>60) S.night=nights().slice(-60);
+    nightSel=null; draft={}; save(); renderKeep('s3');
+    var m4=document.getElementById('n-msg'); m4.className='msg ok'; m4.textContent=t('Saved night of ','सेव हुई रात: ')+short(d); return;
+  }
+  if(b.dataset.deln){ S.night=S.night.filter(function(n){ return n.d!==b.dataset.deln; }); save(); renderKeep('s3'); return; }
+  if(b.id==='print-btn'){ document.getElementById('print-report').innerHTML=printHTML(calc()); window.print(); return; }
+  if(b.id==='clear'){ var lg=S.lang; S={lang:lg, name:'', age:'', agem:'', sex:'', wpw:'', q:{}, day:[], night:[]}; save(); render(); window.scrollTo(0,0); return; }
+});
+document.addEventListener('change',function(e){
+  var id=e.target.id;
+  if(id==='f-name'){ S.name=e.target.value.trim(); save(); refreshTop(); }
+  if(id==='f-age'){ S.age=e.target.value; save(); refreshTop(); }
+  if(id==='f-agem'){ S.agem=e.target.value; save(); refreshTop(); }
+  if(id==='f-sex'){ S.sex=e.target.value; save(); refreshTop(); }
+  if(id==='f-wpw'){ S.wpw=e.target.value; save(); refreshTop(); }
+  if(id==='n-date'){ nightSel=e.target.value; draft={}; renderKeep('s3'); }
+});
+function renderKeep(id){ var el=document.getElementById(id), top=el?el.getBoundingClientRect().top:0; render(); var el2=document.getElementById(id); if(el2) window.scrollBy(0, el2.getBoundingClientRect().top-top); }
+function refreshTop(){ var r=calc(), st=document.querySelector('.steps'); if(st) st.outerHTML=stepsHTML(); var s4=document.getElementById('s4'); if(s4) s4.innerHTML=reportInner(r); document.getElementById('print-report').innerHTML=printHTML(r); }
+document.addEventListener('input',function(e){ var m={'n-times':'times','n-nappy':'nappy','n-morning':'morning'}[e.target.id]; if(m) draft[m]=e.target.value; if(e.target.id==='n-woke') draft.woke=e.target.value==='1'; if(e.target.id==='d-ml') dmlDraft=e.target.value; });
+window.addEventListener('beforeprint',function(){ document.getElementById('print-report').innerHTML=printHTML(calc()); });
+render();
+})();
+</script>
+</body>
+</html>
