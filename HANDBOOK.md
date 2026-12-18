@@ -166,3 +166,9 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 - New article `constipation-in-children.html` (RSV design, English/Hindi): what is normal, hard-first-then-soft stool is still constipation, causes, holding cycle, 4-part treatment plan (no drug names or doses), toilet routine, foods, what not to do, myths, FAQ, food guide by numbers (fibre = age + 5 to age + 10 g, fibre table, example day, water and milk by age). Red "see a doctor urgently" box is at the END, inside "When to meet the doctor" (doctor's choice: parents stop reading if it is at the top).
 - `parent-tools/constipation-guide.html` is now a redirect to the article. Guide tile removed from the home page and Parent Tools page; stool chart stays and links to the article.
 - Linked from Health articles (NEW), Blog, Find by age, home-page guides strip (pinned), sitemap and shelf.
+
+### 18 Dec 2026: fever chart, fever day and shivering
+- `parent-tools/fever-chart.html`: question 1 asks the day the fever started (`S.onset`); readings can't be added before it is set or dated before it. All labels (timeline, bars, list, print) count fever day from onset via `fd()`. Chart and bars start at day 1; days before the first reading are faded "not noted" / "–".
+- Each reading has an optional shivering Yes/No (`ep.chills` = 'yes' | 'no' | null). Yes = blue ring + ❄ on the chart, count under the chart, "Shivering" column and key in the printout. Doctor removed cold hands, medicine, active and dull options: keep it to site + shivering.
+- Readings joined by a smooth monotone curve (no overshoot); stems and dots are faint so the curve stands out.
+- Preview builds: strip only the script tags (`site-nav.js`, gtag); line 8 of this file also closes the head `<style>`, so never delete whole lines.

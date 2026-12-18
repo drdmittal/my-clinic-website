@@ -27,7 +27,7 @@ footer a{color:#8fd3ff !important}
 :root{
   --bg:#f3f6fa; --surface:#ffffff; --ink:#172234; --muted:#556175; --line:#dbe2ec;
   --accent:#1f5fbf; --accent-soft:#e3edfb; --temp:#eb6834; --bar:#2a78d6;
-  --good:#16803f; --good-soft:#e2f4e8; --warn:#9a5b00; --warn-soft:#fff3dc; --bad:#c53030; --bad-soft:#fde8e7;
+  --chill:#1f6fd1; --good:#16803f; --good-soft:#e2f4e8; --warn:#9a5b00; --warn-soft:#fff3dc; --bad:#c53030; --bad-soft:#fde8e7;
   --band-fev:rgba(235,104,52,.08); --band-high:rgba(197,48,48,.09); --night:rgba(31,95,191,.05);
   --brand:#1f5fbf; --brand-deep:#12407f; --brand-warm:#f2a33a; --brand-text:#1f5fbf;
   --display:'Baloo 2','Mukta',system-ui,sans-serif; --body:'Mukta',system-ui,sans-serif;
@@ -35,12 +35,12 @@ footer a{color:#8fd3ff !important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0e131a; --surface:#18202b; --ink:#e7ecf3; --muted:#9ba7b9; --line:#2b3646;
   --accent:#7aaeff; --accent-soft:#1b2a40; --temp:#f07a4a; --bar:#3987e5;
-  --good:#58d08d; --good-soft:#15301f; --warn:#f0b04a; --warn-soft:#33270f; --bad:#ff8077; --bad-soft:#3a1c1b;
+  --chill:#7ab8ff; --good:#58d08d; --good-soft:#15301f; --warn:#f0b04a; --warn-soft:#33270f; --bad:#ff8077; --bad-soft:#3a1c1b;
   --band-fev:rgba(240,122,74,.09); --band-high:rgba(255,128,119,.10); --night:rgba(122,174,255,.06); --brand:#1d4f9c; --brand-deep:#123566; --brand-text:#7aaeff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e131a; --surface:#18202b; --ink:#e7ecf3; --muted:#9ba7b9; --line:#2b3646;
   --accent:#7aaeff; --accent-soft:#1b2a40; --temp:#f07a4a; --bar:#3987e5;
-  --good:#58d08d; --good-soft:#15301f; --warn:#f0b04a; --warn-soft:#33270f; --bad:#ff8077; --bad-soft:#3a1c1b;
+  --chill:#7ab8ff; --good:#58d08d; --good-soft:#15301f; --warn:#f0b04a; --warn-soft:#33270f; --bad:#ff8077; --bad-soft:#3a1c1b;
   --band-fev:rgba(240,122,74,.09); --band-high:rgba(255,128,119,.10); --night:rgba(122,174,255,.06); --brand:#1d4f9c; --brand-deep:#123566; --brand-text:#7aaeff; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4}
 .app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-block:12px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -117,6 +117,7 @@ input:focus,select:focus{outline:3px solid var(--accent);outline-offset:1px}
 .ep{display:grid;grid-template-columns:58px 1fr auto auto;gap:8px;align-items:center;font-size:15.5px;font-variant-numeric:tabular-nums}
 .ep time{color:var(--muted)}
 .gap{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{border:2px solid var(--line);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 11px;font:600 14.5px Mukta,system-ui,sans-serif;cursor:pointer;min-height:40px}.chip[aria-pressed="true"]{border-color:var(--temp);background:var(--warn-soft)}
 .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:14px;width:max-content}
 .pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .x{border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
@@ -174,6 +175,7 @@ function hm(ts){ var d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinut
 function nowDate(){ return dkey(Date.now()); }
 function nowTime(){ return hm(Date.now()); }
 function dayStart(k){ var p=k.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).getTime(); }
+function fd(k){ var o = S.onset || (S.eps.length ? dkey(sorted()[0].ts) : nowDate()); return Math.round((dayStart(k)-dayStart(o))/DAY)+1; }
 function band(f){ return f>=HIGH ? 'bad' : f>=FEVER ? 'warn' : 'good'; }
 function col(f){ return f>=HIGH ? 'var(--bad)' : f>=FEVER ? 'var(--temp)' : 'var(--good)'; }
 function hrs(ms){ var h = ms/H1; return h < 1 ? Math.round(ms/60000)+t(' min',' मिनट') : (Math.round(h*10)/10)+t(' h',' घंटे'); }
@@ -183,8 +185,8 @@ function byDay(eps){
   eps.forEach(function(e){ var k=dkey(e.ts); if(!map[k]){ map[k]={k:k, eps:[]}; order.push(k); } map[k].eps.push(e); });
   // fill missing days between first and last so fever-free days show as 0
   if(order.length){
-    var out = [], s = dayStart(order[0]), e = dayStart(order[order.length-1]);
-    for(var d=s; d<=e; d+=DAY){ var k=dkey(d+H1*2); out.push(map[k] || {k:k, eps:[]}); }
+    var out = [], s0 = dayStart(order[0]), s = (S.onset && dayStart(S.onset) < s0) ? dayStart(S.onset) : s0, e = dayStart(order[order.length-1]);
+    for(var d=s; d<=e; d+=DAY){ var k=dkey(d+H1*2); out.push(map[k] || {k:k, eps:[], notNoted: d < s0}); }
     out.forEach(function(d){ var fv = d.eps.filter(function(x){return x.max>=FEVER;}); d.n = fv.length; d.peak = d.n ? Math.max.apply(null, fv.map(function(x){return x.max;})) : null; });
     return out;
   }
@@ -193,13 +195,15 @@ function byDay(eps){
 function gaps(eps){ var g=[]; for(var i=1;i<eps.length;i++) g.push(eps[i].ts-eps[i-1].ts); return g; }
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var pick=null;
+function chillTxt(e){ return e.chills==='yes' ? t('Yes','हाँ') : e.chills==='no' ? t('No','नहीं') : '–'; }
 function siteLabel(v){ return v==='armpit' ? t('Armpit','बगल') : v==='mouth' ? t('Mouth','मुँह') : '–'; }
 function fmtFull(ts){ var k=dkey(ts).split('-'); return k[2]+'/'+k[1]+'/'+k[0]; }
 
 /* timeline lollipop chart */
 function timeline(eps){
   var W=340, H=240, L=34, R=10, T=16, B=44;
-  var first = dayStart(dkey(eps[0].ts)), lastTs = eps[eps.length-1].ts;
+  var first0 = dayStart(dkey(eps[0].ts)), first = (S.onset && dayStart(S.onset) < first0) ? dayStart(S.onset) : first0, lastTs = eps[eps.length-1].ts;
   var end = Math.max(dayStart(dkey(lastTs)) + DAY, first + DAY);
   var vals = eps.map(function(e){return e.max;});
   var lo = Math.min(98, Math.floor(Math.min.apply(null, vals))), hi = Math.max(105, Math.ceil(Math.max.apply(null, vals)));
@@ -220,19 +224,29 @@ function timeline(eps){
   // day dividers + labels
   var nDays = Math.round((end-first)/DAY);
   for(var i=0;i<=nDays;i++){ var dx = x(first+i*DAY); g += '<line x1="'+dx+'" x2="'+dx+'" y1="'+T+'" y2="'+(H-B+4)+'" stroke="var(--muted)" stroke-width="1" opacity=".45"/>';
-    if(i<nDays){ var mid = x(first+i*DAY+DAY/2); g += '<text x="'+mid+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">'+t('Day ','दिन ')+(i+1)+'</text><text x="'+mid+'" y="'+(H-B+31)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+dlabel(dkey(first+i*DAY+H1*2))+'</text>'; } }
-  // join the pins in time order (drawn under the stems and pins)
-  for(var k=1;k<eps.length;k++){ var a=eps[k-1], b=eps[k], lowSeg = a.max<FEVER && b.max<FEVER;
-    g += '<line class="link" x1="'+x(a.ts).toFixed(1)+'" y1="'+y(a.max).toFixed(1)+'" x2="'+x(b.ts).toFixed(1)+'" y2="'+y(b.max).toFixed(1)+'" stroke="'+(lowSeg?'var(--good)':'var(--muted)')+'" stroke-width="'+(lowSeg?2:1.6)+'" stroke-linecap="round" opacity=".75"/>'; }
+    if(i<nDays){ var mid = x(first+i*DAY+DAY/2); g += '<text x="'+mid+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">'+t('Day ','दिन ')+fd(dkey(first+i*DAY+H1*2))+'</text><text x="'+mid+'" y="'+(H-B+31)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+dlabel(dkey(first+i*DAY+H1*2))+'</text>'; if(first+i*DAY < first0){ g += '<rect x="'+x(first+i*DAY).toFixed(1)+'" y="'+T+'" width="'+(x(first+(i+1)*DAY)-x(first+i*DAY)).toFixed(1)+'" height="'+(H-B-T)+'" fill="var(--surface)" opacity=".85"/><text x="'+mid+'" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">'+t('not noted','नहीं लिखा')+'</text>'; } } }
+  // join the pins with a smooth curve (monotone cubic: no overshoot above or below the readings), drawn under the stems and pins
+  var P = eps.map(function(e){ return [x(e.ts), y(e.max)]; }), nP = P.length, m = [];
+  if(nP>1){
+    var dd = [], i2;
+    for(i2=0;i2<nP-1;i2++){ var dx0 = P[i2+1][0]-P[i2][0]; dd.push(dx0>0 ? (P[i2+1][1]-P[i2][1])/dx0 : 0); }
+    m[0] = dd[0]; m[nP-1] = dd[nP-2];
+    for(i2=1;i2<nP-1;i2++){ m[i2] = (dd[i2-1]*dd[i2] <= 0) ? 0 : (dd[i2-1]+dd[i2])/2; }
+    for(i2=0;i2<nP-1;i2++){ if(dd[i2]===0){ m[i2]=0; m[i2+1]=0; continue; } var al=m[i2]/dd[i2], be=m[i2+1]/dd[i2], ss=al*al+be*be; if(ss>9){ var tt=3/Math.sqrt(ss); m[i2]=tt*al*dd[i2]; m[i2+1]=tt*be*dd[i2]; } }
+    for(var k=1;k<nP;k++){ var a=eps[k-1], b=eps[k], lowSeg = a.max<FEVER && b.max<FEVER, p0=P[k-1], p1=P[k], h3=(p1[0]-p0[0])/3;
+      g += '<path class="link" d="M'+p0[0].toFixed(1)+','+p0[1].toFixed(1)+' C'+(p0[0]+h3).toFixed(1)+','+(p0[1]+m[k-1]*h3).toFixed(1)+' '+(p1[0]-h3).toFixed(1)+','+(p1[1]-m[k]*h3).toFixed(1)+' '+p1[0].toFixed(1)+','+p1[1].toFixed(1)+'" fill="none" stroke="'+(lowSeg?'var(--good)':'var(--temp)')+'" stroke-width="3.4" stroke-linecap="round"/>'; }
+  }
   // lollipops
   var lastLabX = -99;
   eps.forEach(function(e,i){
     var cx = x(e.ts), cy = y(e.max), c = col(e.max), base = y(NORMAL);
     var delay = animate ? 'animation-delay:'+(0.1+i*0.08).toFixed(2)+'s' : 'animation:none';
-    g += '<line class="stem" style="'+delay+'" x1="'+cx+'" x2="'+cx+'" y1="'+cy+'" y2="'+base+'" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>';
-    g += '<circle class="pop" style="'+delay+'" cx="'+cx+'" cy="'+cy+'" r="'+(flash===e.id?7.5:5.5)+'" fill="'+c+'" stroke="var(--surface)" stroke-width="2.5"/>';
+    g += '<line class="stem" style="'+delay+'" x1="'+cx+'" x2="'+cx+'" y1="'+cy+'" y2="'+base+'" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>';
+    g += '<circle class="pop" style="'+delay+'" cx="'+cx+'" cy="'+cy+'" r="'+(flash===e.id?6:4.2)+'" fill="'+c+'" fill-opacity=".75" stroke="var(--surface)" stroke-width="1.5"/>';
+    if(e.chills==='yes') g += '<circle class="pop" style="'+delay+'" cx="'+cx+'" cy="'+cy+'" r="8" fill="none" stroke="var(--chill)" stroke-width="2.2"/>';
     var canLab = cx - lastLabX >= 26;
-    if(canLab){ lastLabX = cx; } if(canLab) g += '<text class="pop" style="'+delay+'" x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ink)">'+num(e.max)+'</text>';
+    if(canLab){ lastLabX = cx; } if(e.chills==='yes') g += '<text class="pop" style="'+delay+'" x="'+cx+'" y="'+(cy-(canLab?24:12))+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--chill)">❄</text>';
+    if(canLab) g += '<text class="pop" style="'+delay+'" x="'+cx+'" y="'+(cy-10)+'" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ink)">'+num(e.max)+'</text>';
     g += '<circle class="pt" cx="'+cx+'" cy="'+cy+'" r="15" fill="transparent" data-id="'+e.id+'" tabindex="0" role="button" aria-label="'+dlabel(dkey(e.ts))+' '+hm(e.ts)+' '+show(e.max)+'"/>';
   });
   return '<div class="chartbox"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t('Each fever episode on a timeline','हर बार के बुख़ार की समय-रेखा')+'">'+g+'</svg></div>';
@@ -250,8 +264,9 @@ function perDay(days){
     var cx = L + slot*(i+0.5), top = y(d.n), h = y(0)-top;
     var delay = animate ? 'animation-delay:'+(0.2+i*0.1).toFixed(2)+'s' : 'animation:none';
     if(d.n) g += '<path class="barg" style="'+delay+'" d="M'+(cx-bw/2)+','+y(0)+' V'+(top+4)+' Q'+(cx-bw/2)+','+top+' '+(cx-bw/2+4)+','+top+' H'+(cx+bw/2-4)+' Q'+(cx+bw/2)+','+top+' '+(cx+bw/2)+','+(top+4)+' V'+y(0)+' Z" fill="var(--bar)"/>';
+    if(d.notNoted){ g += '<text x="'+cx+'" y="'+(y(0)-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--muted)">–</text>'; } else
     g += '<text x="'+cx+'" y="'+(d.n? top-5 : y(0)-5)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+(d.n?'var(--ink)':'var(--good)')+'">'+(d.n? d.n : '0')+'</text>';
-    g += '<text x="'+cx+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+t('D','दि')+(i+1)+'</text>';
+    g += '<text x="'+cx+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+t('D','दि')+fd(d.k)+'</text>';
   });
   return '<div class="chartbox"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+t('Number of fever episodes each day','हर दिन बुख़ार कितनी बार आया')+'">'+g+'</svg></div>';
 }
@@ -264,16 +279,19 @@ function printReport(){
   var fev = eps.filter(function(e){ return e.max>=FEVER; });
   var mark = document.querySelector('header.doc .mono');
   var logo = mark ? '<span style="width:52px;height:52px;flex:none;display:inline-block">'+mark.outerHTML.replace('class="mono"','width="52" height="52"')+'</span>' : '';
-  var rows = eps.map(function(e){ return '<tr><td>'+fmtFull(e.ts)+'</td><td>'+hm(e.ts)+'</td><td>'+show(e.max)+'</td><td>'+siteLabel(e.site)+'</td></tr>'; }).join('');
+  var anyTag = eps.some(function(e){ return e.chills; });
+  var rows = eps.map(function(e){ return '<tr><td>'+fd(dkey(e.ts))+'</td><td>'+fmtFull(e.ts)+'</td><td>'+hm(e.ts)+'</td><td>'+show(e.max)+'</td><td>'+siteLabel(e.site)+'</td>'+(anyTag?'<td>'+chillTxt(e)+'</td>':'')+'</tr>'; }).join('');
   el.innerHTML =
     '<div class="ph"><div class="l">'+logo+'<div><b>Dr. Dinesh Mittal Child Clinic</b><br>Dr. Dinesh Mittal, MBBS, DCH · DMC/R/00668</div></div>'+
     '<div class="r">H-34/69, Sector 3, Rohini, Delhi 110085<br>+91 81305 21456 · www.drdineshmittal.com<br>Mon–Sat 10 am–1 pm, 6–8:30 pm · Sun 11 am–12 pm</div></div>'+
     '<p style="margin:0 0 4px"><b>'+t('Fever chart','बुख़ार का चार्ट')+'</b></p>'+
     '<p style="margin:0 0 4px"><b>'+t('Child','बच्चा')+':</b> '+(name ? esc(name) : '______________________________')+'</p>'+
-    '<p style="margin:0 0 4px"><b>'+t('Period','अवधि')+':</b> '+(eps.length ? fmtFull(eps[0].ts)+' – '+fmtFull(eps[eps.length-1].ts) : '–')+'</p>'+
+    (S.onset ? '<p style="margin:0 0 4px"><b>'+t('Fever started','बुख़ार शुरू हुआ')+':</b> '+fmtFull(dayStart(S.onset)+H1*2)+' ('+t('fever day ','बुख़ार का दिन ')+fd(nowDate())+' '+t('on the day of printing','छपाई के दिन')+')</p>' : '')+'<p style="margin:0 0 4px"><b>'+t('Period','अवधि')+':</b> '+(eps.length ? fmtFull(eps[0].ts)+' – '+fmtFull(eps[eps.length-1].ts) : '–')+'</p>'+
+    ((S.onset && eps.length && fd(dkey(eps[0].ts))>1) ? '<p style="margin:0 0 4px">'+t('Readings start on fever day '+fd(dkey(eps[0].ts))+'.','रीडिंग बुख़ार के दिन '+fd(dkey(eps[0].ts))+' से शुरू हैं।')+'</p>' : '')+
     '<p style="margin:0 0 8px"><b>'+t('Readings at '+show(FEVER)+' or more', show(FEVER)+' या ज़्यादा की रीडिंग')+':</b> '+fev.length+'</p>'+
     (eps.length ? timeline(eps) : '')+
-    '<table><tr><th>'+t('Date','तारीख़')+'</th><th>'+t('Time','समय')+'</th><th>'+t('Highest','सबसे ज़्यादा')+' °'+S.unit+'</th><th>'+t('Where taken','कहाँ लिया')+'</th></tr>'+rows+'</table>'+
+    (eps.some(function(e){return e.chills==='yes';}) ? '<p style="margin:2px 0 8px;font-size:12px"><b style="color:#1f6fd1">❄ ◯</b> '+t('= fever came with shivering','= कँपकँपी के साथ आया बुख़ार')+'</p>' : '')+
+    '<table><tr><th>'+t('Fever day','बुख़ार का दिन')+'</th><th>'+t('Date','तारीख़')+'</th><th>'+t('Time','समय')+'</th><th>'+t('Highest','सबसे ज़्यादा')+' °'+S.unit+'</th><th>'+t('Where taken','कहाँ लिया')+'</th>'+(anyTag?'<th>'+t('Shivering','कँपकँपी')+'</th>':'')+'</tr>'+rows+'</table>'+
     '<p class="pfoot">'+t('Health education material for parents. General information only; it does not replace a consultation with your doctor. Dr. Dinesh Mittal, MBBS, DCH · DMC/R/00668 · www.drdineshmittal.com','माता-पिता के लिए स्वास्थ्य जानकारी। यह सामान्य जानकारी है, डॉक्टर से परामर्श का विकल्प नहीं। डॉ. दिनेश मित्तल, MBBS, DCH · DMC/R/00668 · www.drdineshmittal.com')+'</p>';
 }
 
@@ -283,7 +301,12 @@ function render(){
   document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang===S.lang)); });
   var eps = sorted(), h = '';
   h += '<a href="first-aid-guide.html" style="display:block;background:#fdecea;border:2px solid #c2362b;border-radius:14px;padding:12px 14px;margin:0 0 12px;text-decoration:none;color:#12302b;font:700 16px Mukta,system-ui,sans-serif">'+t('Managing fever at home: first aid →','घर पर बुख़ार संभालें: प्राथमिक उपचार →')+'</a>';
-  h += '<div class="card"><h1>'+t('Every time fever comes, write it here','जब भी बुख़ार आए, यहाँ लिखें')+'</h1>'+
+  var od = S.onset ? fd(nowDate()) : null;
+  h += '<div class="card" id="onsetCard" style="border:2px solid '+(S.onset?'var(--line)':'var(--temp)')+'"><h2 style="margin:0 0 6px">'+t('1. When did this fever start?','1. यह बुख़ार कब शुरू हुआ?')+'</h2>'+
+    '<p class="muted" style="margin:0 0 8px">'+t('Choose the day the child first had fever in this illness, even if you did not note the temperature then. The chart then shows the correct fever day (day 1 = the day fever started).','इस बीमारी में बच्चे को पहली बार जिस दिन बुख़ार आया, वह दिन चुनें, चाहे तब तापमान न लिखा हो। तब चार्ट सही बुख़ार का दिन दिखाएगा (दिन 1 = जिस दिन बुख़ार शुरू हुआ)।')+'</p>'+
+    '<label for="onset">'+t('Fever started on','बुख़ार शुरू हुआ')+'<input id="onset" type="date" value="'+(S.onset||'')+'" max="'+nowDate()+'"></label>'+
+    (od ? '<p style="margin:8px 0 0;font-weight:800;color:var(--temp)">'+t('Today is fever day ','आज बुख़ार का दिन ')+od+'</p>' : '')+'</div>';
+  h += '<div class="card"><h1>'+t('2. Every time fever comes, write it here','2. जब भी बुख़ार आए, यहाँ लिखें')+'</h1>'+
     '<div class="example"><svg viewBox="0 0 96 56" aria-hidden="true"><polyline points="6,44 22,14 40,22 58,40 90,46" fill="none" stroke="var(--temp)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="14" r="5" fill="var(--temp)" stroke="var(--surface)" stroke-width="2"/><text x="28" y="12" font-size="10" font-weight="800" fill="var(--ink)">101</text><text x="60" y="36" font-size="9" fill="var(--muted)">100</text></svg>'+
     '<span>'+t('Write the <b>highest</b> reading of that fever. Example: 101°F at 10 am, 100°F at 11 am after medicine → write <b>101</b> at <b>10:00</b>.','उस बुख़ार की <b>सबसे ज़्यादा</b> रीडिंग लिखें। जैसे: सुबह 10 बजे 101°F, दवा के बाद 11 बजे 100°F → <b>10:00</b> पर <b>101</b> लिखें।')+'</span></div>'+
     '<form id="f" style="display:flex;flex-direction:column;gap:10px">'+
@@ -291,6 +314,7 @@ function render(){
     '<label for="tm">'+t('Time fever started','बुख़ार कब आया')+'<input id="tm" type="time" value="'+nowTime()+'"></label></div>'+
     '<label for="mx">'+t('Highest temperature in this fever','इस बुख़ार में सबसे ज़्यादा तापमान')+' (°'+S.unit+')<input id="mx" class="big" type="number" inputmode="decimal" step="0.1" placeholder="'+(S.unit==='F'?'101.0':'38.3')+'"></label>'+
     '<label for="site">'+t('Where was the temperature taken?','तापमान कहाँ लिया?')+'<select id="site"><option value=""'+(S.lastSite?'':' selected')+'>'+t('Choose','चुनें')+'</option><option value="armpit"'+(S.lastSite==='armpit'?' selected':'')+'>'+t('Armpit','बगल')+'</option><option value="mouth"'+(S.lastSite==='mouth'?' selected':'')+'>'+t('Mouth','मुँह')+'</option></select></label>'+
+    '<div><span style="font-weight:600">'+t('Did this fever come with shivering (chills)?','क्या यह बुख़ार कँपकँपी (ठंड लगकर) के साथ आया?')+'</span><div class="chips" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="chip" data-ch="yes" aria-pressed="'+(pick==='yes')+'">🥶 '+t('Yes','हाँ')+'</button><button type="button" class="chip" data-ch="no" aria-pressed="'+(pick==='no')+'">'+t('No','नहीं')+'</button></div></div>'+
     '<button type="submit" class="btn">'+t('Add fever','बुख़ार जोड़ें')+'</button><div class="msg" id="msg" aria-live="polite"></div></form></div>';
 
   if(!eps.length){
@@ -301,21 +325,26 @@ function render(){
     var lastGap = g.length ? g[g.length-1] : null;
     var peak = fev.length ? Math.max.apply(null, fev.map(function(e){return e.max;})) : null;
     var feverDays = days.filter(function(d){return d.n>0;}).length;
+    var firstFd = fd(dkey(eps[0].ts));
+    var lateNote = (S.onset && firstFd>1) ? '<p class="muted" style="margin:0 0 6px">'+(firstFd===2 ? t('Readings start on fever day 2 (day 1 not written here).','रीडिंग बुख़ार के दिन 2 से शुरू हैं (दिन 1 यहाँ नहीं लिखा गया)।') : t('Readings start on fever day '+firstFd+' (days 1–'+(firstFd-1)+' not written here).','रीडिंग बुख़ार के दिन '+firstFd+' से शुरू हैं (दिन 1–'+(firstFd-1)+' यहाँ नहीं लिखे गए)।'))+'</p>' : '';
     h += '<div class="card"><h2>'+t('Fever timeline','बुख़ार की समय-रेखा')+'</h2>'+
-      '<p class="muted">'+t('Each pin is one reading, joined in time order. Shaded parts = night.','हर पिन एक रीडिंग है, जो समय के क्रम में रेखा से जुड़ी है। हल्का रंग = रात।')+'</p>'+
-      timeline(eps)+'<div class="tip" id="tip">'+t('Tap a pin to see details','विवरण के लिए पिन पर टैप करें')+'</div>'+
-      '<div class="legend"><span><span class="dot" style="background:var(--temp)"></span>'+t('Fever','बुख़ार')+' '+show(FEVER)+'+</span><span><span class="dot" style="background:var(--bad)"></span>'+t('High fever','तेज़ बुख़ार')+' '+show(HIGH)+'+</span><span><span class="sq" style="background:var(--night)"></span>'+t('Night 8 pm–6 am','रात 8–सुबह 6')+'</span></div>'+
+      (S.onset ? '<p style="font-weight:700;margin:0 0 4px">'+t('Fever started ','बुख़ार शुरू हुआ ')+fmtFull(dayStart(S.onset)+H1*2)+' · '+t('today is fever day ','आज बुख़ार का दिन ')+fd(nowDate())+'</p>' : '')+'<p class="muted">'+t('Each pin is one reading, joined in time order. Shaded parts = night.','हर पिन एक रीडिंग है, जो समय के क्रम में रेखा से जुड़ी है। हल्का रंग = रात।')+'</p>'+
+      lateNote+timeline(eps)+'<div class="tip" id="tip">'+t('Tap a pin to see details','विवरण के लिए पिन पर टैप करें')+'</div>'+
+      '<div class="legend"><span><span class="dot" style="background:var(--temp)"></span>'+t('Fever','बुख़ार')+' '+show(FEVER)+'+</span><span><span class="dot" style="background:var(--bad)"></span>'+t('High fever','तेज़ बुख़ार')+' '+show(HIGH)+'+</span><span><span class="sq" style="background:var(--night)"></span>'+t('Night 8 pm–6 am','रात 8–सुबह 6')+'</span>'+(eps.some(function(e){return e.chills==='yes';}) ? '<span><span style="color:var(--chill);font-weight:800">❄</span> '+t('Came with shivering','कँपकँपी के साथ')+'</span>' : '')+'</div>'+
       '<div class="stats"><div><b>'+fev.length+'</b><span>'+t('fevers in','बार बुख़ार,')+' '+feverDays+' '+t('days','दिन में')+'</span></div><div><b>'+(lastGap!==null?hrs(lastGap):'–')+'</b><span>'+t('gap before last fever','पिछले बुख़ार से पहले का अंतर')+'</span></div><div><b style="color:'+(peak!==null?col(peak):'var(--muted)')+'">'+(peak!==null?num(peak):'–')+'</b><span>'+t('highest','सबसे ज़्यादा')+' °'+S.unit+'</span></div></div></div>';
+    var nCh = eps.filter(function(e){ return e.chills==='yes'; }).length, nAsk = eps.filter(function(e){ return e.chills; }).length;
+    if(nCh){ h = h.replace(/<\/div>$/, '<p style="margin:10px 0 0;font-weight:700">🥶 '+t('Shivering with '+nCh+' of '+nAsk+' fevers','कँपकँपी: '+nAsk+' में से '+nCh+' बुख़ार में')+'</p></div>'); }
     if(fev.length){ h += '<div class="card"><h2>'+t('How many times each day','हर दिन कितनी बार')+'</h2>'+perDay(days)+'</div>'; }
     else { h += '<div class="card"><p class="muted">'+t('No reading of 100.4°F or more yet.','अभी तक 100.4°F या ज़्यादा की कोई रीडिंग नहीं।')+'</p></div>'; }
     // episode list for doctor
     h += '<div class="card"><h2>'+t('All fevers (show the doctor)','सभी बुख़ार (डॉक्टर को दिखाएँ)')+'</h2>';
     days.slice().reverse().forEach(function(d){
-      var idx = days.indexOf(d)+1;
-      h += '<div class="day"><div class="dayh"><b>'+t('Day ','दिन ')+idx+' · '+dlabel(d.k)+'</b><span class="muted">'+(d.n? d.n+' '+t(d.n>1?'times':'time','बार')+' · '+t('max ','सबसे ज़्यादा ')+show(d.peak) : '<span style="color:var(--good);font-weight:700">'+t('No fever','बुख़ार नहीं')+'</span>')+'</span></div>';
+      if(d.notNoted) return;
+      var idx = fd(d.k);
+      h += '<div class="day"><div class="dayh"><b>'+t('Fever day ','बुख़ार का दिन ')+idx+' · '+dlabel(d.k)+'</b><span class="muted">'+(d.n? d.n+' '+t(d.n>1?'times':'time','बार')+' · '+t('max ','सबसे ज़्यादा ')+show(d.peak) : '<span style="color:var(--good);font-weight:700">'+t('No fever','बुख़ार नहीं')+'</span>')+'</span></div>';
       d.eps.slice().reverse().forEach(function(e){
         var i = eps.indexOf(e), gp = i>0 ? e.ts - eps[i-1].ts : null;
-        h += '<div class="ep"><time>'+hm(e.ts)+'</time><span class="pill '+band(e.max)+'">'+show(e.max)+'</span><span class="gap">'+siteLabel(e.site)+(gp!==null? ' · +'+hrs(gp) : '')+'</span><button type="button" class="x" data-del="'+e.id+'" aria-label="'+t('Delete','हटाएँ')+'">×</button></div>';
+        h += '<div class="ep"><time>'+hm(e.ts)+'</time><span class="pill '+band(e.max)+'">'+show(e.max)+'</span><span class="gap">'+siteLabel(e.site)+(gp!==null? ' · +'+hrs(gp) : '')+(e.chills==='yes'?' · 🥶':'')+'</span><button type="button" class="x" data-del="'+e.id+'" aria-label="'+t('Delete','हटाएँ')+'">×</button></div>';
       });
       h += '</div>';
     });
@@ -333,17 +362,19 @@ document.addEventListener('click', function(e){
   if(b.dataset.lang){ S.lang = b.dataset.lang; save(); animate = true; render(); return; }
   if(b.dataset.del){ S.eps = S.eps.filter(function(x){return String(x.id)!==b.dataset.del;}); save(); render(); return; }
   if(b.dataset.id){ var eps = sorted(), i = -1; eps.forEach(function(x,j){ if(String(x.id)===b.dataset.id) i=j; }); var ep = eps[i], gp = i>0 ? ep.ts-eps[i-1].ts : null;
-    document.getElementById('tip').textContent = dlabel(dkey(ep.ts))+' · '+hm(ep.ts)+' · '+show(ep.max)+' · '+siteLabel(ep.site)+(gp!==null ? ' · '+hrs(gp)+t(' after previous',' पिछले के बाद') : ''); return; }
+    document.getElementById('tip').textContent = dlabel(dkey(ep.ts))+' · '+hm(ep.ts)+' · '+show(ep.max)+' · '+siteLabel(ep.site)+(gp!==null ? ' · '+hrs(gp)+t(' after previous',' पिछले के बाद') : '')+(ep.chills ? ' · '+t('Shivering: ','कँपकँपी: ')+chillTxt(ep) : ''); return; }
+  if(b.dataset && b.dataset.ch){ pick = (pick===b.dataset.ch) ? null : b.dataset.ch; document.querySelectorAll('.chip[data-ch]').forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.ch===pick)); }); return; }
   if(b.id==='printBtn'){ printReport(); window.print(); return; }
   if(b.id==='clearAsk'){ document.getElementById('clr').innerHTML = '<p style="margin-bottom:8px">'+t('Sure? All fevers will be cleared.','पक्का? सारे बुख़ार मिट जाएँगे।')+'</p><div class="grid"><button type="button" class="btn" id="clearYes" style="background:var(--bad)">'+t('Yes, clear','हाँ, साफ़ करें')+'</button><button type="button" class="btn ghost" id="clearNo">'+t('No','नहीं')+'</button></div>'; return; }
-  if(b.id==='clearYes'){ S.eps = []; save(); render(); return; }
+  if(b.id==='clearYes'){ S.eps = []; S.onset = null; save(); render(); return; }
   if(b.id==='clearNo'){ render(); return; }
 });
 document.addEventListener('keydown', function(e){ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('pt')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
-document.addEventListener('change', function(e){ if(e.target.id==='unit'){ S.unit = e.target.value; save(); render(); } if(e.target.id==='cname'){ S.name = e.target.value.trim(); save(); } });
+document.addEventListener('change', function(e){ if(e.target.id==='onset'){ var v=e.target.value; var firstK = S.eps.length ? dkey(sorted()[0].ts) : null; if(v && firstK && v>firstK){ v=firstK; } S.onset = v || null; save(); render(); return; } if(e.target.id==='unit'){ S.unit = e.target.value; save(); render(); } if(e.target.id==='cname'){ S.name = e.target.value.trim(); save(); } });
 document.addEventListener('submit', function(e){
   if(e.target.id!=='f') return; e.preventDefault();
   var d = document.getElementById('dt').value, tm = document.getElementById('tm').value, raw = parseFloat(document.getElementById('mx').value), msg = document.getElementById('msg');
+  if(!S.onset){ msg.className='msg err'; msg.textContent = t('First choose the day the fever started (question 1 above).','पहले वह दिन चुनें जब बुख़ार शुरू हुआ (ऊपर सवाल 1)।'); var oc=document.getElementById('onset'); if(oc){ oc.focus(); oc.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
   if(!d || !tm){ msg.className='msg err'; msg.textContent = t('Choose the date and time.','तारीख़ और समय चुनें।'); return; }
   if(isNaN(raw)){ msg.className='msg err'; msg.textContent = t('Enter the highest temperature.','सबसे ज़्यादा तापमान लिखें।'); return; }
   var site = document.getElementById('site').value;
@@ -353,10 +384,12 @@ document.addEventListener('submit', function(e){
   if(f < 90){ msg.className='msg err'; msg.textContent = t('That reading looks wrong. Check the thermometer.','यह रीडिंग गलत लगती है। थर्मामीटर जाँचें।'); return; }
   if(f > 108){ msg.className='msg err'; msg.textContent = t('That reading looks wrong. Check the thermometer.','यह रीडिंग गलत लगती है। थर्मामीटर जाँचें।'); return; }
   var p = d.split('-'), q = tm.split(':'), ts = new Date(+p[0], +p[1]-1, +p[2], +q[0], +q[1]).getTime();
+  if(d < S.onset){ msg.className='msg err'; msg.textContent = t('This date is before the day the fever started. Check the dates.','यह तारीख़ बुख़ार शुरू होने के दिन से पहले की है। तारीख़ें जाँचें।'); return; }
   if(ts > Date.now() + 5*60000){ msg.className='msg err'; msg.textContent = t('That time is in the future.','यह समय अभी आया नहीं है।'); return; }
   var near = S.eps.filter(function(x){ return Math.abs(x.ts-ts) < 2*H1; })[0];
   var id = Date.now();
-  S.eps.push({id:id, ts:ts, max:Math.round(f*10)/10, site:site});
+  var ch = pick; pick = null;
+  S.eps.push({id:id, ts:ts, max:Math.round(f*10)/10, site:site, chills:ch});
   save(); flash = id; animate = true; render();
   var m2 = document.getElementById('msg'); m2.className='msg ok';
   m2.textContent = t('Added ','जोड़ा: ')+dlabel(dkey(ts))+' '+hm(ts)+' · '+show(f) + (near ? ' — '+t('another fever was logged within 2 hours; if it was the same fever, delete one.','2 घंटे के अंदर एक और बुख़ार लिखा है; अगर वही बुख़ार था तो एक हटा दें।') : '');
