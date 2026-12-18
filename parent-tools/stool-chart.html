@@ -81,6 +81,10 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   #print-report .ph b{font:800 16pt 'Baloo 2',Mukta,sans-serif;color:var(--tx,#1f5fbf)}
   #print-report .ph span{font-size:10.5pt;text-align:right}
   #print-report table{font-size:12pt}
+  #print-report table.mt{font-size:10pt}
+}
+table.mt td:first-child{white-space:nowrap}
+@media print{
   #print-report .please{font-size:9.5pt;margin-top:14px;border-top:1px solid #999;padding-top:6px}
   footer{display:none}
   header{display:none}
@@ -153,6 +157,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   </label>
   <div id="report-body" class="no-print"></div>
   <button type="button" class="btn no-print" id="print-btn"></button>
+  <div id="visit-wrap" class="no-print"></div>
 </section>
 
 <!-- Printed report (shown only when printing) -->
@@ -206,7 +211,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     date: ['Date', 'तारीख़'],
     time2: ['Time', 'समय'],
     stool: ['Stool', 'पॉटी'],
-    reportH: ['Stool report (up to 30 days)', 'पॉटी की रिपोर्ट (30 दिन तक)'],
+    reportH: ['Stool report', 'पॉटी की रिपोर्ट'],
     lockMsg: ['Record at least one day to make the report. ', 'रिपोर्ट बनाने के लिए कम से कम एक दिन दर्ज करें। '],
     lockMsg2: [' day(s) recorded so far.', ' दिन दर्ज हुए हैं।'],
     partial: ['Days recorded: ', 'दर्ज किए गए दिन: '],
@@ -214,6 +219,16 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     nameLbl: ['Child\'s name (for the printed report)', 'बच्चे का नाम (छपी रिपोर्ट के लिए)'],
     print: ['Print or save as PDF', 'प्रिंट या PDF सेव करें'],
     period: ['Period', 'अवधि'],
+    visitBtn: ['✔ Shown to the doctor today (visit done)', '✔ आज डॉक्टर को दिखाया (विज़िट हो गई)'],
+    visitAsk: ['Mark today’s visit? The next report will start from now. Your old entries are kept.', 'आज की विज़िट दर्ज करें? अगली रिपोर्ट अभी से शुरू होगी। पुरानी प्रविष्टियाँ रहेंगी।'],
+    yes: ['Yes', 'हाँ'], no: ['No', 'नहीं'],
+    lastVisit: ['Last visit: ', 'पिछली विज़िट: '],
+    undo: ['Undo', 'वापस लें'],
+    sinceVisit: ['Since last visit on ', 'पिछली विज़िट के बाद से: '],
+    noneSince: ['No stools recorded yet since the last visit on ', 'पिछली विज़िट के बाद अभी कोई पॉटी दर्ज नहीं हुई: '],
+    keepPdf: ['Save or send this PDF after every visit. Entries are kept only on this phone, so the PDFs are your permanent record.', 'हर विज़िट के बाद यह PDF सेव करें या भेजें। प्रविष्टियाँ सिर्फ़ इसी फ़ोन में रहती हैं, इसलिए PDF ही आपका पक्का रिकॉर्ड है।'],
+    monthH: ['Month by month (all records)', 'महीने के हिसाब से (सभी रिकॉर्ड)'],
+    month: ['Month', 'महीना'], daysRec: ['Days recorded', 'दर्ज दिन'], noStool: ['Days with no stool', 'बिना पॉटी के दिन'], bristolH: ['Bristol stool type: number of times', 'ब्रिस्टल पॉटी प्रकार: कितनी बार'], bristolKey: ['Bristol stool types', 'ब्रिस्टल पॉटी प्रकार'],
     days: ['days', 'दिन'],
     countH: ['Count by stool type', 'पॉटी प्रकार के अनुसार गिनती'],
     hardLbl: ['Hard stools (types 1–2)', 'सख़्त पॉटी (प्रकार 1–2)'],
@@ -304,6 +319,14 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     document.getElementById('save-btn').disabled = (selected === null);
   }
 
+  function lastVisit(){ return (state.visits && state.visits.length) ? state.visits[state.visits.length-1] : null; }
+  function inWindow(r){
+    var v = lastVisit();
+    if(v) return (r.d + ' ' + (r.t||'00:00')) > (v.d + ' ' + v.t);
+    var c = new Date(); c.setDate(c.getDate() - (REPORT_DAYS-1)); return r.d >= dkey(c);
+  }
+  function windowLog(){ return state.log.filter(inWindow); }
+  function windowDays(){ var seen = {}; windowLog().forEach(function(r){ seen[r.d] = true; }); return Object.keys(seen).sort(); }
   function daysRecorded(){
     var seen = {};
     state.log.forEach(function(r){ seen[r.d] = true; });
@@ -311,10 +334,10 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   }
 
   function renderProgress(){
-    var days = daysRecorded();
+    var days = windowDays();
     var n = Math.min(days.length, REPORT_DAYS);
     document.getElementById('s-days').textContent = days.length;
-    document.getElementById('s-entries').textContent = state.log.length;
+    document.getElementById('s-entries').textContent = windowLog().length;
     document.getElementById('s-left').textContent = Math.max(0, REPORT_DAYS - days.length);
     document.getElementById('s-bar').style.width = Math.round(n / REPORT_DAYS * 100) + '%';
   }
@@ -330,10 +353,10 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     wrap.innerHTML = h + '</tbody></table></div>';
   }
 
-  // Report uses the first 30 recording days
+  // Report covers the entries since the last visit, or the latest 30 days if no visit is marked
   function reportData(){
-    var days = daysRecorded().slice(0, REPORT_DAYS);
-    var entries = state.log.filter(function(r){ return days.indexOf(r.d) !== -1; });
+    var days = windowDays();
+    var entries = windowLog();
     var counts = {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0};
     var hardDays = {}, looseDays = {}, noneDays = 0;
     entries.forEach(function(r){
@@ -377,24 +400,47 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     return h + '</tbody></table>';
   }
 
+  function monthTable(){
+    var hi = lang==='hi', by = {}, order = [];
+    state.log.forEach(function(r){ var m = r.d.slice(0,7); if(!by[m]){ by[m] = {days:{}, c:{}}; order.push(m); } var b = by[m]; if(!b.days[r.d]) b.days[r.d] = false; if(r.type>0){ b.days[r.d] = true; b.c[r.type] = (b.c[r.type]||0) + 1; } });
+    order.sort();
+    if(order.length < 2) return '';
+    var MN = hi ? ['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नव','दिस'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var h = '<p style="margin-top:12px"><b>'+esc(T('monthH'))+'</b></p><div style="overflow-x:auto"><table class="mt"><thead><tr><th rowspan="2">'+esc(T('month'))+'</th><th rowspan="2" class="n">'+esc(T('daysRec'))+'</th><th rowspan="2" class="n">'+esc(T('noStool'))+'</th><th colspan="7" style="text-align:center;border-bottom:1px solid var(--line)">'+esc(T('bristolH'))+'</th></tr><tr>';
+    for(var i=1;i<=7;i++) h += '<th class="n">'+(hi?'प्र.':'Type ')+i+'</th>';
+    h += '</tr></thead><tbody>';
+    order.forEach(function(m){ var b = by[m], dk = Object.keys(b.days), none = dk.filter(function(k){ return !b.days[k]; }).length; var p = m.split('-');
+      h += '<tr><td>'+MN[+p[1]-1]+' '+p[0].slice(2)+'</td><td class="n">'+dk.length+'</td><td class="n">'+none+'</td>';
+      for(var i=1;i<=7;i++) h += '<td class="n">'+(b.c[i]||0)+'</td>';
+      h += '</tr>'; });
+    h += '</tbody></table></div>';
+    h += '<p style="font-size:10pt;margin:6px 0 0;color:var(--muted)">'+esc(T('bristolKey'))+': '+TYPES.map(function(t){ return t.n+' = '+(hi?t.hi:t.en); }).join(' · ')+'</p>';
+    return h;
+  }
+
   function printHeader(name, d){
     var first = d.days[0], last = d.days[d.days.length-1];
     return '<div class="ph"><div><b>Dr. Dinesh Mittal Child Clinic</b><br><span style="font-size:10.5pt">Dr. Dinesh Mittal, MBBS, DCH · DMC/R/00668<br>H-34/69, Sector 3, Rohini, Delhi 110085 · +91 81305 21456</span></div>'+
       '<span><b style="font-size:12pt;color:var(--tx,#000)">'+esc(T('reportH'))+'</b><br>www.drdineshmittal.com</span></div>'+
       '<p><b>'+esc(lang==='hi'?'बच्चे का नाम':'Child')+':</b> '+esc(name || '—')+'</p>'+
       '<p><b>'+esc(T('period'))+':</b> '+fmtDate(first)+' – '+fmtDate(last)+' ('+d.days.length+' '+esc(T('days'))+')</p>'+
-      '<p style="font-size:10.5pt">'+esc(T('guideUrl'))+'</p>';
+      (lastVisit() ? '<p><b>'+esc(T('sinceVisit'))+fmtDate(lastVisit().d)+'</b></p>' : '')+
+      '<p style="font-size:10.5pt">'+esc(T('guideUrl').split('www.')[0])+'<a href="https://childspecialistrohini.com/constipation-in-children.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">www.childspecialistrohini.com/constipation-in-children.html</a></p>';
   }
 
   function renderReport(){
-    var days = daysRecorded();
+    var days = windowDays();
     var lock = document.getElementById('t-report-lock');
     var body = document.getElementById('report-body');
     var btn = document.getElementById('print-btn');
-    var ready = days.length >= 1;
-    if(!ready){
+    var v = lastVisit();
+    var visitBox = '<div class="no-print" id="visit-box" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">'+
+      (v ? '<p style="margin:0 0 8px;color:var(--muted)">'+esc(T('lastVisit'))+fmtDate(v.d)+' · <button type="button" id="visit-undo" style="border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;padding:0">'+esc(T('undo'))+'</button></p>' : '')+
+      '<button type="button" class="btn" id="visit-btn" style="background:var(--surface);color:var(--accent);border:2px solid var(--accent)">'+esc(T('visitBtn'))+'</button></div>';
+    document.getElementById('visit-wrap').innerHTML = visitBox;
+    if(!days.length){
       lock.hidden = false;
-      lock.textContent = T('lockMsg') + days.length + T('lockMsg2');
+      lock.textContent = v ? T('noneSince') + fmtDate(v.d) : T('lockMsg') + '0' + T('lockMsg2');
       body.innerHTML = '';
       btn.disabled = true;
       document.getElementById('print-report').innerHTML = '';
@@ -403,16 +449,22 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     lock.hidden = true;
     btn.disabled = false;
     var d = reportData();
-    var notes = '';
-    var partial = days.length < REPORT_DAYS ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+'</b>'+esc(T('partial2'))+'</p>' : '';
-    notes += partial;
-    body.innerHTML = printHeader(state.name, d).replace(/class="ph"/, 'class="ph" style="display:none"') + notes + reportTable(d) +
-      '<p class="note" style="margin-top:10px">'+esc(T('showDoctor'))+'</p>';
-    // printed copy
-    document.getElementById('print-report').innerHTML = printHeader(state.name, d) + (days.length < REPORT_DAYS ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+' / 30</b></p>' : '') + reportTable(d) +
+    var partial = (!v && days.length < REPORT_DAYS) ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+'</b>'+esc(T('partial2'))+'</p>' : '';
+    var mt = monthTable();
+    body.innerHTML = printHeader(state.name, d).replace(/class="ph"/, 'class="ph" style="display:none"') + partial + reportTable(d) + mt +
+      '<p class="note" style="margin-top:10px">'+esc(T('showDoctor'))+'</p><p style="font-size:14px;color:var(--muted);margin-top:8px">'+esc(T('keepPdf'))+'</p>';
+    document.getElementById('print-report').innerHTML = printHeader(state.name, d) + ((!v && days.length < REPORT_DAYS) ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+' / 30</b></p>' : '') + reportTable(d) + mt +
       '<p style="margin-top:10px"><b>'+esc(T('showDoctor'))+'</b></p>'+
       '<p class="please">'+esc(T('please'))+'</p>';
   }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.id==='visit-btn'){ document.getElementById('visit-box').innerHTML = '<p style="margin:0 0 8px;font-weight:700">'+esc(T('visitAsk'))+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn" id="visit-yes">'+esc(T('yes'))+'</button><button type="button" class="btn" id="visit-no" style="background:var(--surface);color:var(--accent);border:2px solid var(--accent)">'+esc(T('no'))+'</button></div>'; return; }
+    if(b.id==='visit-yes'){ var n = new Date(); state.visits = state.visits || []; state.visits.push({d: dkey(n), t: pad(n.getHours())+':'+pad(n.getMinutes())}); save(); renderProgress(); renderReport(); return; }
+    if(b.id==='visit-no'){ renderReport(); return; }
+    if(b.id==='visit-undo'){ if(state.visits && state.visits.length){ state.visits.pop(); save(); renderProgress(); renderReport(); } return; }
+  });
 
   document.getElementById('types').addEventListener('click', function(e){
     var b = e.target.closest('button[data-type]');
@@ -427,7 +479,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     var now = new Date();
     var t = document.getElementById('time').value || (pad(now.getHours()) + ':' + pad(now.getMinutes()));
     state.log.push({d: dkey(now), t: t, type: selected});
-    if(state.log.length > 1000) state.log = state.log.slice(-1000);
+    if(state.log.length > 3000) state.log = state.log.slice(-3000);
     save();
     selected = null;
     var m = document.getElementById('saved-msg');
