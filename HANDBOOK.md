@@ -172,3 +172,8 @@ Last updated: 13 Dec 2026 (diet guide 6–12 months reworked with the doctor, En
 - Each reading has an optional shivering Yes/No (`ep.chills` = 'yes' | 'no' | null). Yes = blue ring + ❄ on the chart, count under the chart, "Shivering" column and key in the printout. Doctor removed cold hands, medicine, active and dull options: keep it to site + shivering.
 - Readings joined by a smooth monotone curve (no overshoot); stems and dots are faint so the curve stands out.
 - Preview builds: strip only the script tags (`site-nav.js`, gtag); line 8 of this file also closes the head `<style>`, so never delete whole lines.
+
+### 18 Dec 2026: stool chart report
+- `parent-tools/stool-chart.html`: report covers up to 30 days (REPORT_DAYS = 30) and can be printed or saved as a PDF from the first recorded day. It shows "Days recorded: n / 30" until 30.
+- Doctor's rule: no interpretation in the report (no hard/normal/loose grouping, no warning boxes). It only counts each Bristol type (days and times) and days with no stool, plus a day-by-day table (number of stools, time → type).
+- Home page, Parent Tools page and the constipation article now say "share the report as PDF" instead of "15-day report".

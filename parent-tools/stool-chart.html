@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stool Chart and 15-Day Report | Dr. Dinesh Mittal, Rohini</title>
-<meta name="description" content="Record your child's stool each day with the Bristol stool types, and print a 15-day report to show the doctor at follow-up.">
+<title>Stool Chart and 30-Day Report | Dr. Dinesh Mittal, Rohini</title>
+<meta name="description" content="Record your child's stool each day with the Bristol stool types, and print a 30-day report to show the doctor at follow-up.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -139,7 +139,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   <div class="stats">
     <div><b id="s-days">0</b><span id="t-s-days"></span></div>
     <div><b id="s-entries">0</b><span id="t-s-entries"></span></div>
-    <div><b id="s-left">15</b><span id="t-s-left"></span></div>
+    <div><b id="s-left">30</b><span id="t-s-left"></span></div>
   </div>
   <div class="bar" aria-hidden="true"><i id="s-bar" style="width:0%"></i></div>
   <div id="log-wrap"></div>
@@ -174,7 +174,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
 <script>
 (function(){
   var KEY = 'stoolChartV1';
-  var REPORT_DAYS = 15;
+  var REPORT_DAYS = 30;
 
   var TYPES = [
     {n:1, en:'Hard, separate lumps', hi:'सख़्त, अलग-अलग गांठें', grp:'hard', c:'var(--stool1)'},
@@ -190,10 +190,10 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   var TX = {
     eyebrow: ['Stool chart', 'पॉटी चार्ट'],
     title: ['Record each stool', 'हर बार की पॉटी दर्ज करें'],
-    intro: ['After each stool, tap the type that matches it and save. Record every day for 15 days.',
-            'हर बार पॉटी के बाद, मेल खाता प्रकार चुनें और सेव करें। 15 दिन तक रोज़ दर्ज करें।'],
+    intro: ['After each stool, tap the type that matches it and save. Record every day for up to 30 days.',
+            'हर बार पॉटी के बाद, मेल खाता प्रकार चुनें और सेव करें। 30 दिन तक रोज़ दर्ज करें।'],
     guide: ['Read: constipation in children', 'पढ़ें: बच्चों में कब्ज़'],
-    guideUrl: ['Constipation guide: www.childspecialistrohini.com/constipation-in-children.html', 'कब्ज़ की गाइड: www.childspecialistrohini.com/constipation-in-children.html'],
+    guideUrl: ['Read: Constipation in children: www.childspecialistrohini.com/constipation-in-children.html', 'पढ़ें, बच्चों में कब्ज़: www.childspecialistrohini.com/constipation-in-children.html'],
     time: ['Time', 'समय'],
     save: ['Save this stool', 'यह पॉटी सेव करें'],
     saved: ['Saved.', 'सेव हो गया।'],
@@ -206,9 +206,11 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     date: ['Date', 'तारीख़'],
     time2: ['Time', 'समय'],
     stool: ['Stool', 'पॉटी'],
-    reportH: ['15-day report', '15 दिन की रिपोर्ट'],
-    lockMsg: ['The report opens after 15 days of entries. You have ', '15 दिन की प्रविष्टियों के बाद रिपोर्ट खुलेगी। अभी '],
+    reportH: ['Stool report (up to 30 days)', 'पॉटी की रिपोर्ट (30 दिन तक)'],
+    lockMsg: ['Record at least one day to make the report. ', 'रिपोर्ट बनाने के लिए कम से कम एक दिन दर्ज करें। '],
     lockMsg2: [' day(s) recorded so far.', ' दिन दर्ज हुए हैं।'],
+    partial: ['Days recorded: ', 'दर्ज किए गए दिन: '],
+    partial2: [' of 30. You can share this report any time; a longer record helps the doctor more.', ' / 30। यह रिपोर्ट कभी भी भेज सकते हैं; ज़्यादा दिनों का रिकॉर्ड डॉक्टर के लिए बेहतर है।'],
     nameLbl: ['Child\'s name (for the printed report)', 'बच्चे का नाम (छपी रिपोर्ट के लिए)'],
     print: ['Print or save as PDF', 'प्रिंट या PDF सेव करें'],
     period: ['Period', 'अवधि'],
@@ -328,7 +330,7 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     wrap.innerHTML = h + '</tbody></table></div>';
   }
 
-  // Report uses the first 15 recording days
+  // Report uses the first 30 recording days
   function reportData(){
     var days = daysRecorded().slice(0, REPORT_DAYS);
     var entries = state.log.filter(function(r){ return days.indexOf(r.d) !== -1; });
@@ -356,21 +358,21 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
   }
 
   function reportTable(d){
-    var rows = [
-      [T('hardLbl'), d.hardCount, d.hardDays],
-      [T('okLbl'), d.okCount, null],
-      [T('looseLbl'), d.looseCount, d.looseDays],
-      [T('noneLbl'), d.noneDays, null]
-    ];
-    var h = '<table><thead><tr><th></th><th>'+(lang==='hi'?'गिनती':'Count')+'</th>';
-    h += '</tr></thead><tbody>';
-    rows.forEach(function(r){
-      h += '<tr><td>'+esc(r[0])+'</td><td class="n">'+r[1]+(r[2] !== null ? ' <span style="font-weight:400;color:var(--muted)">('+r[2]+' '+esc(T('onDays'))+')</span>' : '')+'</td></tr>';
+    var hi = lang==='hi';
+    var h = '<table><thead><tr><th>'+(hi?'पॉटी का प्रकार':'Stool type')+'</th><th class="n">'+(hi?'दिन':'Days')+'</th><th class="n">'+(hi?'बार':'Times')+'</th></tr></thead><tbody>';
+    TYPES.forEach(function(t){
+      var daysWith = {}; d.entries.forEach(function(r){ if(r.type===t.n) daysWith[r.d]=true; });
+      h += '<tr><td>'+(hi?'प्रकार ':'Type ')+t.n+': '+esc(hi?t.hi:t.en)+'</td><td class="n">'+Object.keys(daysWith).length+'</td><td class="n">'+(d.counts[t.n]||0)+'</td></tr>';
     });
+    h += '<tr><td>'+esc(T('noneLbl'))+'</td><td class="n">'+d.noneDays+'</td><td class="n">–</td></tr>';
     h += '</tbody></table>';
-    h += '<p style="margin-top:8px"><b>'+esc(T('countH'))+':</b></p><table><tbody>';
-    TYPES.concat([NONE]).forEach(function(t){
-      h += '<tr><td>'+esc(lang==='hi'?t.hi:t.en)+'</td><td class="n">'+(d.counts[t.n]||0)+'</td></tr>';
+    h += '<p style="margin-top:10px"><b>'+(hi?'दिन-ब-दिन':'Day by day')+':</b></p><table><thead><tr><th>'+(hi?'तारीख़':'Date')+'</th><th class="n">'+(hi?'कितनी बार':'Stools')+'</th><th>'+(hi?'समय और प्रकार':'Time and type')+'</th></tr></thead><tbody>';
+    d.days.forEach(function(day){
+      var es = d.entries.filter(function(r){ return r.d===day; }).slice().sort(function(x,y){ return String(x.t).localeCompare(String(y.t)); });
+      var n = es.filter(function(r){ return r.type>0; }).length;
+      var ty = es.map(function(r){ return r.type>0 ? (r.t ? r.t+' → ' : '')+(hi?'प्रकार ':'type ')+r.type : (hi?'कुछ नहीं आया':'nothing came'); });
+      var p = day.split('-');
+      h += '<tr><td>'+p[2]+'/'+p[1]+'</td><td class="n">'+n+'</td><td>'+esc(ty.join(', '))+'</td></tr>';
     });
     return h + '</tbody></table>';
   }
@@ -389,10 +391,10 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     var lock = document.getElementById('t-report-lock');
     var body = document.getElementById('report-body');
     var btn = document.getElementById('print-btn');
-    var ready = days.length >= REPORT_DAYS;
+    var ready = days.length >= 1;
     if(!ready){
       lock.hidden = false;
-      lock.textContent = T('lockMsg') + Math.max(0, REPORT_DAYS - days.length) + (lang==='hi' ? ' दिन बाकी हैं।' : ' day(s) to go.') + ' ' + days.length + T('lockMsg2');
+      lock.textContent = T('lockMsg') + days.length + T('lockMsg2');
       body.innerHTML = '';
       btn.disabled = true;
       document.getElementById('print-report').innerHTML = '';
@@ -402,16 +404,12 @@ footer a{color:var(--tx,#1f5fbf);font-weight:700}
     btn.disabled = false;
     var d = reportData();
     var notes = '';
-    if(d.hardDays >= Math.ceil(d.days.length / 2)){
-      notes += '<div class="warnbox" style="margin-bottom:8px">'+(lang==='hi'?'ज़्यादातर दिनों में सख़्त पॉटी दर्ज हुई है।':'Hard stools were recorded on most days.')+'</div>';
-    }
-    if(d.looseDays >= 3){
-      notes += '<div class="warnbox" style="margin-bottom:8px">'+(lang==='hi'?'कई दिनों में ढीली पॉटी दर्ज हुई है।':'Loose stools were recorded on several days.')+'</div>';
-    }
+    var partial = days.length < REPORT_DAYS ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+'</b>'+esc(T('partial2'))+'</p>' : '';
+    notes += partial;
     body.innerHTML = printHeader(state.name, d).replace(/class="ph"/, 'class="ph" style="display:none"') + notes + reportTable(d) +
       '<p class="note" style="margin-top:10px">'+esc(T('showDoctor'))+'</p>';
     // printed copy
-    document.getElementById('print-report').innerHTML = printHeader(state.name, d) + reportTable(d) +
+    document.getElementById('print-report').innerHTML = printHeader(state.name, d) + (days.length < REPORT_DAYS ? '<p style="margin:0 0 8px"><b>'+esc(T('partial'))+days.length+' / 30</b></p>' : '') + reportTable(d) +
       '<p style="margin-top:10px"><b>'+esc(T('showDoctor'))+'</b></p>'+
       '<p class="please">'+esc(T('please'))+'</p>';
   }
